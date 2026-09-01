@@ -59,9 +59,9 @@ const REPOS = [
   },
   {
     id: 3,
-    name: "cloud-run-blue-green",
+    name: "cloud-run-app-prod",
     description:
-      "Automated blue/green deployments for Google Cloud Run using Cloud Build.",
+      "Production-ready Cloud Run portfolio backend with FastAPI, Docker, Cloud SQL, Secret Manager, Cloud Build CI/CD, Terraform, monitoring, and architecture docs",
     language: "HCL",
     color: "#3572A5",
     stars: 0,

@@ -43,8 +43,8 @@ export const PERSONAL_INFO = {
 export const HERO_STATS: Stat[] = [
   { label: "Years Experience", value: "2,5+" },
   { label: "GCP Certifications", value: "9" },
-  { label: "Projects", value: "♾️" },
-  { label: "Enterprise Clients", value: "♾️" },
+  { label: "Projects", value: "++" },
+  { label: "Enterprise Clients", value: "++" },
 ];
 
 // ─── Career Timeline ─────────────────────────────────────────────────────────
@@ -173,7 +173,7 @@ export const EXPERIENCES: Experience[] = [
     company: "Yatama Group",
     companyLogo: "/images/companies/yatama.png",
     role: "Information Technology Consultant",
-    type: "Full-time",
+    type: "Full-time Self Employed",
     location: "Tangerang, Indonesia",
     startDate: "2025-10",
     endDate: "Present",
@@ -307,14 +307,14 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "proj-2",
-    title: "Google Maps Integration for KAI",
-    slug: "google-maps-kai",
+    title: "Google Maps Integration for Logistics & Routing",
+    slug: "google-maps-logistics-tracking",
     description:
-      "Google Maps API planning and integration initiative for KAI internal logistics tracking and route-calculation needs.",
+      "Google Maps API planning and integration initiative for internal enterprise logistics tracking and route-calculation needs.",
     longDescription:
-      "Prepared the scope and estimated Google Maps API usage for KAI internal logistics tracking and route-calculation needs, supporting technical and business planning for capacity and API cost while improving route-planning and delivery-schedule accuracy through location-based capabilities.",
+      "Prepared the scope and estimated Google Maps API usage for an operator's internal logistics tracking and route-calculation needs. Supported technical and business planning for capacity and API cost optimization while improving route-planning accuracy through location-based capabilities.",
     image: "/images/projects/google-maps-kai.jpg",
-    architecture: "Google Maps Platform APIs → Internal Logistics Tracking",
+    architecture: "Google Maps Platform APIs → Enterprise Logistics Tracking",
     techStack: [
       "Google Maps API", "Google Cloud",
     ],
@@ -322,53 +322,53 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/BlueDrians",
     featured: true,
     highlights: [
-      "Supported Google Maps API scope and usage estimation",
-      "Helped minimize potential API overspending by approximately 25%",
-      "Improved route-planning and delivery-schedule accuracy",
+      "Analyzed Google Maps API scope and projected usage metrics",
+      "Optimized API architecture to prevent potential cost overruns",
+      "Enhanced route-planning efficiency and delivery-schedule accuracy",
     ],
   },
   {
     id: "proj-3",
-    title: "Google Workspace Security PoC for Yakult Indonesia Persada",
-    slug: "google-workspace-security-poc-yakult",
+    title: "Google Workspace Security & Compliance PoC",
+    slug: "google-workspace-security-poc",
     description:
-      "Proof of Concept for restricted sharing to strengthen document access control across departments.",
+      "Proof of Concept for restricted sharing policies to strengthen document access control across enterprise departments.",
     longDescription:
-      "Conducted a Google Workspace Proof of Concept focused on restricted sharing, prepared technical documentation and implementation recommendations, and aligned the proposed configuration with internal compliance requirements.",
+      "Conducted a Google Workspace Proof of Concept focused on restricted sharing policies for a leading FMCG enterprise. Prepared technical documentation and implementation recommendations, aligning proposed security configurations with internal compliance requirements.",
     image: "/images/projects/google-workspace-security.jpg",
-    architecture: "Google Workspace Admin Console → Security Rules → Restricted Sharing",
+    architecture: "Google Workspace Admin Console → Security Rules → DLP & Access Policies",
     techStack: [
-      "Google Workspace", "Admin Console", "Security Rules",
+      "Google Workspace", "Admin Console", "Data Loss Prevention", "Security Rules",
     ],
     category: "Google Workspace",
     githubUrl: "https://github.com/BlueDrians",
     featured: true,
     highlights: [
-      "Restricted sharing to strengthen document access control",
-      "Technical documentation and implementation recommendations",
-      "Aligned security configuration with internal compliance requirements",
+      "Validated restricted sharing workflows to improve document access control",
+      "Delivered technical implementation roadmap and security best practices",
+      "Ensured Workspace configuration aligned with corporate compliance standards",
     ],
   },
   {
     id: "proj-4",
-    title: "Google Cloud Architecture for L’viors",
-    slug: "google-cloud-architecture-lviors",
+    title: "GCP SSL Termination & Load Balancing Architecture",
+    slug: "google-cloud-architecture-ssl-load-balancing",
     description:
       "GCP architecture design for secure SSL termination and load balancing with attention to cost and performance.",
     longDescription:
       "Designed a Google Cloud architecture for SSL termination and load balancing to support secure and stable traffic distribution, recommending Google Cloud Load Balancing and Certificate Manager with attention to cost and performance.",
-    image: "/images/projects/google-cloud-lviors.jpg",
+    image: "/images/projects/google-cloud-ssl-load-balancing.jpg",
     architecture: "Client → HTTPS Load Balancer → SSL Certificate Management → Backend",
     techStack: [
-      "Google Cloud", "Networking", "Google Cloud CLI", "Cloud Load Balancing", "Certificate Manager",
+      "Google Cloud", "VPC Networking", "Google Cloud CLI", "Cloud Load Balancing", "Certificate Manager",
     ],
     category: "Cloud Architecture",
     githubUrl: "https://github.com/BlueDrians",
     featured: true,
     highlights: [
-      "Designed SSL termination architecture on GCP",
-      "Recommended Cloud Load Balancing and Certificate Manager",
-      "Balanced security, cost, and performance considerations",
+      "Architected secure SSL termination using GCP Certificate Manager",
+      "Designed scalable web traffic distribution using Cloud Load Balancing",
+      "Balanced infrastructure security, performance, and monthly operational costs",
     ],
   },
   {
