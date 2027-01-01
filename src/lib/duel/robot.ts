@@ -27,6 +27,9 @@ export type Pose = {
   kneeL: number
 }
 
+/** How the robot moves through the air, from -1 to 1 in its own directions */
+export type Drift = { forward: number; side: number; rise: number }
+
 type Look = {
   main: string
   light: string
@@ -282,22 +285,29 @@ export function createRobot(look: Look) {
     ]),
   ], true)
 
+  // Each wing turns on its own hinge at the backpack
+  const wings = ([1, -1] as const).map((side) => joint(torso, side * 1.5, 3, -2.4))
+  const dressWings = (parts: Part[]) =>
+    wings.forEach((wing, i) => {
+      const mesh = dress(wing, i ? mirror(parts).filter((_, n) => n % 2) : parts)
+      mesh.position.copy(wing.position).negate()
+    })
   if (slim) {
     const wing = (size: Point, at: Point, turn: Point, slant: number, color: string): Part[] => [
       { size, at, turn, top: [0.5, 0.25], slant, color },
       // A raised spine makes the blade read as two layers
       { size: [size[0] + 0.14, size[1] * 0.62, size[2] * 0.4], at, turn, top: [0.6, 0.4], slant: slant * 0.5, color: dark },
     ]
-    dress(torso, mirror([
+    dressWings([
       ...wing([0.26, 8, 1.5], [3.4, 5.6, -3.1], [-0.35, 0, -0.75], -0.9, light),
       ...wing([0.28, 6, 1.3], [4, 2.5, -3.1], [-0.35, 0, -1.35], -0.8, main),
       ...wing([0.26, 5, 1.1], [3.1, -0.3, -3], [-0.3, 0, -2.15], -0.7, light),
       { round: [0.6, 0.6, 1.3], at: [1.55, 3, -2.5], turn: FORWARD, color: steel },
       { size: [1.1, 1.3, 1], at: [1.6, 3, -2.6], color: main },
       { size: [0.5, 2.4, 0.5], at: [1.1, 4.5, -2.3], turn: [0.1, 0, -0.35], top: [0.6, 0.6], color: trim },
-    ]))
+    ])
   } else {
-    dress(torso, mirror([
+    dressWings([
       { size: [1.8, 5.2, 2.1], at: [2.6, 2.7, -3], turn: [0.3, 0, -0.35], top: [0.7, 0.6], color: main },
       { size: [1.2, 3, 0.5], at: [2.75, 2.8, -4.05], turn: [0.3, 0, -0.35], top: [0.8, 1], color: dark },
       { size: [2, 0.5, 2.3], at: [2.25, 1.5, -3.35], turn: [0.3, 0, -0.35], color: trim },
@@ -305,7 +315,7 @@ export function createRobot(look: Look) {
       { round: [0.8, 0.8, 0.35], at: [1.9, 0.5, -3.75], turn: [0.3, 0, -0.35], color: dark },
       { size: [0.3, 4.6, 1.3], at: [4, 4.9, -3.3], turn: [-0.2, 0, -0.5], top: [0.5, 0.2], slant: -0.8, color: dark },
       { size: [0.42, 2.4, 0.7], at: [3.8, 4.5, -3.15], turn: [-0.2, 0, -0.5], top: [0.6, 0.4], slant: -0.3, color: light },
-    ]))
+    ])
   }
 
   const head = joint(torso, 0, 4.1, 0.1)
@@ -422,12 +432,15 @@ export function createRobot(look: Look) {
       // Ankle guard and a foot with a toe and a heel
       { round: [0.55, 0.55, 1.3], turn: SIDEWAYS, at: [0, -4.25, 0], color: steel },
       { size: [1.5, 0.95, 0.5], at: [0, -4.05, 0.9], turn: [-0.35, 0, 0], top: [0.75, 1], color: main },
-      { size: [1.5, 0.75, 1.7], at: [0, -4.85, 0], top: [0.85, 0.8], color: light },
-      { size: [1.55, 0.7, 1.5], at: [0, -4.95, 1.45], top: [0.8, 0.5], slant: -0.3, color: main },
-      { size: [1.2, 0.6, 0.7], at: [0, -4.95, -1], top: [0.8, 0.6], color: dark },
-      { size: [1.6, 0.18, 3.7], at: [0, -5.3, 0.4], color: dark },
     ])
-    return { hip, knee }
+    const ankle = joint(knee, 0, -4.25, 0)
+    dress(ankle, [
+      { size: [1.5, 0.75, 1.7], at: [0, -0.6, 0], top: [0.85, 0.8], color: light },
+      { size: [1.55, 0.7, 1.5], at: [0, -0.7, 1.45], top: [0.8, 0.5], slant: -0.3, color: main },
+      { size: [1.2, 0.6, 0.7], at: [0, -0.7, -1], top: [0.8, 0.6], color: dark },
+      { size: [1.6, 0.18, 3.7], at: [0, -1.05, 0.4], color: dark },
+    ])
+    return { hip, knee, ankle }
   }
   const armR = arm(-1)
   const armL = arm(1)
@@ -524,19 +537,29 @@ export function createRobot(look: Look) {
     tip,
     muzzle,
     engine,
-    pose(p: Pose) {
-      body.rotation.x = p.lean
-      torso.rotation.set(p.torso[0], p.torso[1], 0)
-      head.rotation.set(p.head, -p.torso[1] * 0.8, 0)
+    pose(p: Pose, { forward, side, rise }: Drift) {
+      // The hips turn against the shoulders, and the whole body leans into its path
+      const twist = p.torso[1] * -0.4
+      body.rotation.set(p.lean + forward * 0.35, twist, side * -0.5, "YXZ")
+      torso.rotation.set(p.torso[0] - forward * 0.12, p.torso[1] - twist, side * 0.22)
+      head.rotation.set(p.head - forward * 0.25, -p.torso[1] * 0.8, side * 0.2)
       armR.shoulder.rotation.set(...p.armR, "YXZ")
       armR.elbow.rotation.x = p.elbowR
       armR.hand.rotation.x = p.wristR
       armL.shoulder.rotation.set(...p.armL, "YXZ")
       armL.elbow.rotation.x = p.elbowL
-      legR.hip.rotation.set(p.legR[0], 0, p.legR[1])
-      legR.knee.rotation.x = p.kneeR
-      legL.hip.rotation.set(p.legL[0], 0, p.legL[1])
-      legL.knee.rotation.x = p.kneeL
+      // Legs trail behind: stretched while rising, folded while dropping
+      const fold = Math.abs(forward) * 0.3 - rise * 0.45
+      legR.hip.rotation.set(p.legR[0] + forward * 0.55, 0, p.legR[1] - side * 0.3)
+      legR.knee.rotation.x = Math.max(p.kneeR + fold, 0.05)
+      legL.hip.rotation.set(p.legL[0] + forward * 0.45, 0, p.legL[1] - side * 0.3)
+      legL.knee.rotation.x = Math.max(p.kneeL + fold * 1.2, 0.05)
+      legR.ankle.rotation.x = 0.65 - p.kneeR * 0.3 + rise * 0.25
+      legL.ankle.rotation.x = 0.65 - p.kneeL * 0.3 + rise * 0.25
+      // Wings fold back with speed and spread to brake
+      const spread = (slim ? 1 : 0.35) * (forward * 0.6 - rise * 0.15)
+      wings[0].rotation.set(rise * 0.25, spread - side * 0.25, rise * -0.2)
+      wings[1].rotation.set(rise * 0.25, -spread - side * 0.25, rise * 0.2)
     },
     dispose() {
       geometries.forEach((geometry) => geometry.dispose())

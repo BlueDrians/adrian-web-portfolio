@@ -226,24 +226,37 @@ export async function createDuel(canvas: HTMLCanvasElement) {
   const basis = new Matrix4()
   const turn = new Quaternion()
   const euler = new Euler()
-  /** Puts one robot where it is at a time, without its weapons and lights */
-  const pose = (who: number, time: number) => {
+  /** Leaves the directions of the fight in line, side and up */
+  const spot = (who: number, time: number, target: Vector3) => {
     const [gap, yaw, tilt] = placement(time)
     line.set(Math.cos(tilt) * Math.cos(yaw), Math.sin(tilt), Math.cos(tilt) * Math.sin(yaw))
     side.set(-Math.sin(yaw), 0, Math.cos(yaw))
     up.crossVectors(side, line)
     const sign = who ? 1 : -1
     const [rise, step] = dodge(who, time)
+    return target.copy(line).multiplyScalar((sign * gap) / 2).addScaledVector(up, rise - 2).addScaledVector(side, step)
+  }
+  const before = new Vector3()
+  const speed = new Vector3()
+  /** Puts one robot where it is at a time, without its weapons and lights */
+  const pose = (who: number, time: number) => {
     const { root } = robots[who]
-    root.position.copy(line).multiplyScalar((sign * gap) / 2).addScaledVector(up, rise - 2).addScaledVector(side, step)
+    // Its path a moment ago; the body answers a little late
+    spot(who, time - 0.011, before)
+    spot(who, time - 0.002, speed).sub(before).divideScalar(0.009)
+    spot(who, time, root.position)
+    const sign = who ? 1 : -1
     const forward = line.multiplyScalar(-sign)
     basis.makeBasis(side.crossVectors(up, forward), up, forward)
     root.quaternion.setFromRotationMatrix(basis)
-    const [flip, roll] = spin(who, time)
-    root.quaternion.multiply(turn.setFromEuler(euler.set(flip, 0, roll)))
+    const part = (direction: Vector3) => Math.tanh(speed.dot(direction) / 750)
+    const drift = { forward: part(forward), side: part(side), rise: part(up) }
+    const [flip, roll, yaw] = spin(who, time)
+    root.quaternion.multiply(turn.setFromEuler(euler.set(flip, yaw, roll)))
     const angles = poseOf(who, time)
     angles.armR[0] -= kick(who, time) * 0.35
-    robots[who].pose(angles)
+    angles.torso[0] -= kick(who, time) * 0.15
+    robots[who].pose(angles, drift)
   }
   const worldOf = (object: { updateWorldMatrix(a: boolean, b: boolean): void; matrixWorld: Matrix4 }, target: Vector3) => {
     object.updateWorldMatrix(true, false)
