@@ -50,3 +50,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 3D terrain (trial at /hero-3d)
+
+`public/terrain` holds Bromo, Batok and Semeru, baked by `scripts/bake_terrain.py` (needs Python with numpy and Pillow) from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), which are based on SRTM and other open elevation data. `src/lib/terrain-scene.ts` draws them with Three.js. After a change to the camera or colors, save the opening view again as `public/images/bromo-sunrise-3d.jpg`: it shows before the 3D loads and stays for visitors who prefer less motion.

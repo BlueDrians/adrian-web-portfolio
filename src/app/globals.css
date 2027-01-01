@@ -57,6 +57,7 @@
 
 /* .night keeps these colors on a block that is dark in both themes */
 html.dark,
+html:has(.duel),
 .night {
   color-scheme: dark;
 
@@ -148,6 +149,23 @@ body {
    width. The ridge is at 38% of the photo's width, measured from its top. */
 .hero {
   --photo-width: max(100vw, 1180px);
+  position: relative;
+}
+
+/* The hero holds still over this extra height while the camera in
+   hero-mountains.tsx rises. */
+@media (min-width: 1024px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero-track::after {
+    content: '';
+    display: block;
+    height: 60vh;
+  }
+
+  .hero {
+    position: sticky;
+    /* On short screens it holds once its bottom is in view */
+    top: min(0px, 100vh - 900px);
+  }
 }
 
 .hero-photo {
@@ -158,6 +176,13 @@ body {
   width: var(--photo-width);
   max-width: none;
   height: auto;
+}
+
+/* The 3D Semeru is taller than in the photo and needs room under the links */
+@media (max-width: 1023px) {
+  .hero-terrain {
+    top: calc(510px - var(--photo-width) * 0.38);
+  }
 }
 
 html.dark .hero-photo {
@@ -180,7 +205,7 @@ html.dark .hero-photo {
     transparent,
     color-mix(in srgb, var(--paper) 45%, transparent) 90px,
     color-mix(in srgb, var(--paper) 78%, transparent) 210px,
-    var(--paper) 360px
+    var(--paper) 320px
   );
 }
 
@@ -321,4 +346,49 @@ html.dark .hero-photo {
   pointer-events: none;
   border-radius: inherit;
   opacity: 0.4;
+}
+
+/* Trial at /duel: the robot fight fills the screen behind a see-through page */
+.duel {
+  isolation: isolate;
+}
+
+.duel-canvas {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100vw;
+  height: 100lvh;
+  background: #13233a url('/images/bromo-sunrise-3d.jpg') center 60% / cover;
+  background-blend-mode: multiply;
+}
+
+.duel-content {
+  text-shadow: 0 0 2px rgb(8 15 28 / 0.9), 0 1px 14px rgb(8 15 28 / 0.85);
+  transition: opacity 200ms ease-out;
+}
+
+.duel-content :is(section, section > div, footer) {
+  background-color: transparent;
+}
+
+.duel-content .hero-night::before {
+  content: none;
+}
+
+.duel[data-watching='true'] .duel-content {
+  opacity: 0;
+}
+
+.duel-gap {
+  display: none;
+}
+
+.duel[data-ready='true'] .duel-gap {
+  display: block;
+  height: 110vh;
+}
+
+.duel[data-ready='true'] .duel-gap-long {
+  height: 190vh;
 }
