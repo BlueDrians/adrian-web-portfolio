@@ -4,8 +4,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Typography */
-  --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* GCP Brand Colors */
@@ -17,49 +15,65 @@
   --color-gcp-purple: #6C63FF;
 }
 
-/* ================================
-   THEME VARIABLES
-   ================================ */
+/* Tokens from DESIGN.md */
+@theme inline {
+  --font-display: var(--font-b612), system-ui, sans-serif;
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-dawn: var(--dawn);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-route: var(--route);
+  --color-on-route: var(--on-route);
+}
 
 :root {
-  /* Dark theme default */
-  color-scheme: dark;
-
-  --color-bg-deep: #080C14;
-  --color-bg-surface: #0F1623;
-  --color-bg-elevated: #161F30;
-  --color-bg-card: #111827;
-
-  --color-text-primary: #E8ECEF;
-  --color-text-secondary: #94A3B8;
-  --color-text-muted: #475569;
-
-  --color-border-subtle: rgba(255,255,255,0.06);
-  --color-border: rgba(255,255,255,0.10);
-  --color-border-strong: rgba(255,255,255,0.18);
-
-  scroll-behavior: smooth;
-}
-
-html.light {
   color-scheme: light;
 
-  --color-bg-deep: #F8FAFC;
-  --color-bg-surface: #FFFFFF;
-  --color-bg-elevated: #F1F5F9;
-  --color-bg-card: #FFFFFF;
+  --paper: #ffffff;
+  --mist: #e3ecf4;
+  --dawn: #fbe8d0;
+  --ink: #15243a;
+  --ink-2: #43546b;
+  --line: #6a7f93;
+  --route: #a33f06;
+  --on-route: #ffffff;
 
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #475569;
-  --color-text-muted: #64748B;
-
-  --color-border-subtle: rgba(15,23,42,0.06);
-  --color-border: rgba(15,23,42,0.10);
-  --color-border-strong: rgba(15,23,42,0.18);
+  /* Old names, still read by the sections that have not been redesigned */
+  --color-bg-deep: var(--paper);
+  --color-bg-surface: var(--paper);
+  --color-bg-elevated: var(--mist);
+  --color-bg-card: var(--paper);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-2);
+  --color-text-muted: var(--ink-2);
+  --color-border-subtle: color-mix(in srgb, var(--line) 25%, transparent);
+  --color-border: color-mix(in srgb, var(--line) 40%, transparent);
+  --color-border-strong: var(--line);
 }
 
-html.dark {
+/* .night keeps these colors on a block that is dark in both themes */
+html.dark,
+.night {
   color-scheme: dark;
+
+  --paper: #13233a;
+  --mist: #1d3350;
+  --dawn: #4a3528;
+  --ink: #f1f5f9;
+  --ink-2: #b9c7d6;
+  --line: #8497ac;
+  --route: #ffb45e;
+  --on-route: #13233a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 * {
@@ -111,24 +125,162 @@ body {
   background: var(--color-bg-deep);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(66, 133, 244, 0.4);
+  background: var(--line);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(66, 133, 244, 0.7);
+  background: var(--ink-2);
 }
 
 /* Selection color */
 ::selection {
-  background: rgba(66, 133, 244, 0.3);
-  color: #E8ECEF;
+  background: var(--route);
+  color: var(--on-route);
 }
 
 /* Focus ring */
 *:focus-visible {
-  outline: 2px solid #4285F4;
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 3px solid var(--route);
+  outline-offset: 3px;
+}
+
+/* Hero photo: placed so the ridge line sits just under the buttons at any
+   width. The ridge is at 38% of the photo's width, measured from its top. */
+.hero {
+  --photo-width: max(100vw, 1180px);
+}
+
+.hero-photo {
+  position: absolute;
+  z-index: -1;
+  top: calc(440px - var(--photo-width) * 0.38);
+  left: calc((100vw - var(--photo-width)) * 0.55);
+  width: var(--photo-width);
+  max-width: none;
+  height: auto;
+}
+
+html.dark .hero-photo {
+  filter: brightness(0.42) saturate(0.85);
+}
+
+/* The only gradient on the site: it darkens the photo so the route labels
+   stay readable, and ends in the solid night color. */
+.hero-night {
+  position: relative;
+}
+
+.hero-night::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--paper) 45%, transparent) 90px,
+    color-mix(in srgb, var(--paper) 78%, transparent) 210px,
+    var(--paper) 360px
+  );
+}
+
+/* Soft shade behind each label, so it stays readable on the sunlit slopes
+   without darkening the whole photo. */
+.career-route-label {
+  position: relative;
+  isolation: isolate;
+}
+
+.career-route-label::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12px -20px;
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  filter: blur(10px);
+}
+
+@media (min-width: 64rem) {
+  .career-route-label {
+    position: absolute;
+  }
+}
+
+/* Career route: --drawn is animated by career-route.tsx. Without scripting or
+   with reduced motion it stays at 100%, so the whole route is visible. */
+.career-route {
+  --drawn: 100%;
+}
+
+.career-route-line {
+  clip-path: inset(-10px calc(100% - var(--drawn)) -10px 0);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .career-route {
+    --drawn: 0%;
+  }
+
+  .career-route-node {
+    transform: scale(0);
+  }
+
+  .career-route-segment {
+    transform: scaleY(0);
+  }
+}
+
+/* Each stretch of the experience route is drawn while it passes a point 65%
+   down the screen. Stretches touch, so they read as one line. Browsers without
+   scroll timelines show the whole line. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .experience-route-line {
+      animation: draw-down linear both;
+      animation-timeline: view(block 0 35%);
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+  }
+}
+
+/* Jobs open smoothly where the browser can animate to an automatic height.
+   Elsewhere they open at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .experience-details {
+    interpolate-size: allow-keywords;
+  }
+
+  .experience-details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 200ms ease-out, content-visibility 200ms allow-discrete;
+  }
+
+  .experience-details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Architecture route in the project details: each stretch is drawn after the
+   one before it, downwards on small screens and left to right on wide ones. */
+@media (prefers-reduced-motion: no-preference) {
+  .architecture-route-draw .architecture-route-line {
+    animation: draw-down 250ms linear calc(150ms + var(--step) * 250ms) backwards;
+  }
+
+  @media (min-width: 64rem) {
+    .architecture-route-draw .architecture-route-line {
+      animation-name: draw-across;
+    }
+  }
+}
+
+@keyframes draw-down {
+  from { transform: scaleY(0); }
+}
+
+@keyframes draw-across {
+  from { transform: scaleX(0); }
 }
 
 /* Keyframe animations */

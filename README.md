@@ -20,6 +20,22 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact form
+
+Messages are sent by email through [Resend](https://resend.com). Set these in `.env.local`, and in the hosting provider's environment variables:
+
+| Variable | Needed | Use |
+|---|---|---|
+| `RESEND_API_KEY` | Yes | API key with "Sending access" only |
+| `CONTACT_TO` | No | Receiving address. Defaults to the email in `src/lib/data.ts` |
+| `CONTACT_FROM` | No | Sender on your own verified domain. Defaults to `onboarding@resend.dev` |
+
+With the default sender, Resend only delivers to the email address of the Resend account itself, so sign up with the receiving address. Without a key, the form says the message was not sent and shows the email address.
+
+## GitHub contribution chart
+
+`GITHUB_TOKEN` is used to read the public contribution calendar. A classic token with no scopes selected is enough. Without a valid token the chart is left out and the repositories are still shown. The page refreshes the data every hour.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

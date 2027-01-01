@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { B612, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Navigation from "@/components/navigation";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const b612 = B612({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-b612",
+});
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-source-sans",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://adrianmaulanayusup.dev"),
@@ -58,9 +66,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
-      <body className={`${inter.variable} font-sans antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${b612.variable} ${sourceSans.variable}`}
+    >
+      <body className="font-sans antialiased">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

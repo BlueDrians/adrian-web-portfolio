@@ -34,3 +34,21 @@ export function truncate(text: string, length: number): string {
   if (text.length <= length) return text;
   return text.slice(0, length).trim() + "...";
 }
+
+const MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/** Takes "YYYY-MM" or "YYYY-MM-DD". */
+export function formatMonth(date: string): string {
+  const [year, month] = date.split("-").map(Number);
+  return `${MONTHS[month - 1]} ${year}`;
+}
+
+/** Takes the "YYYY-MM" dates in EXPERIENCES, where the end can be "Present". */
+export function formatPeriod(start: string, end: string): string {
+  return end === "Present"
+    ? `Since ${formatMonth(start)}`
+    : `${formatMonth(start)} to ${formatMonth(end)}`;
+}

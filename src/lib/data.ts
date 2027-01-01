@@ -1,7 +1,6 @@
 ﻿import type {
   NavItem,
   Stat,
-  TimelineItem,
   SkillCategory,
   Experience,
   Project,
@@ -13,12 +12,11 @@
 // ─── Navigation ──────────────────────────────────────────────────────────────
 
 export const NAV_ITEMS: NavItem[] = [
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Certifications", href: "#certifications" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Blog", href: "#blog" },
   { label: "GitHub", href: "#github" },
   { label: "Contact", href: "#contact" },
 ];
@@ -30,7 +28,7 @@ export const PERSONAL_INFO = {
   firstName: "Adrian",
   title: "An Ordinary Person",
   subtitle: "Google Cloud Certified | Big Data & AI Enthusiast",
-  bio: "I'm a person who is passionate about building secure and scalable cloud solutions. I enjoy solving complex problems, embracing new technologies, and continuously expanding my skills through lifelong learning. I believe that staying curious, adapting to change, and maintaining a growth mindset are essential to delivering meaningful technology solutions and creating lasting business value.",
+  bio: "I started in aircraft maintenance planning at GMF AeroAsia, then moved into data pipelines and Google Cloud at Smartnet Magna Global, going from data engineer intern to cloud architect within a year. Today I work as an IT consultant at Yatama Group, on drone services, spatial mapping, and digital transformation.",
   location: "Tangerang, Indonesia",
   availability: "Open to opportunities",
   github: "BlueDrians",
@@ -47,44 +45,32 @@ export const HERO_STATS: Stat[] = [
   { label: "Enterprise Clients", value: "++" },
 ];
 
-// ─── Career Timeline ─────────────────────────────────────────────────────────
-
-export const CAREER_TIMELINE: TimelineItem[] = [
-  {
-    year: "2025",
-    role: "Information Technology Consultant",
-    description:
-      "Develop and implement technology strategies focused on drone services, spatial mapping, digital transformation, and operational productivity across business units",
-  },
-  {
-    year: "2024-2025",
-    role: "Cloud Architect",
-    description:
-      "Designed Google Cloud solutions, delivered consulting and Proofs of Concept, and supported cloud migration, infrastructure modernization, and digital transformation initiatives",
-  },
-  {
-    year: "2024",
-    role: "Cloud Engineer | Managed Services",
-    description:
-      "Investigated ETL and cloud infrastructure incidents, collaborated on production troubleshooting, and supported proactive service monitoring.",
-  },
-  {
-    year: "2024",
-    role: "Data Engineer Intern",
-    description:
-      "Developed and optimized ETL pipelines for enterprise data processing and integration workflows using SQL, Talend, and relational databases",
-  },
-  {
-    year: "2023",
-    role: "Planner Assistant Intern",
-    description:
-      "Supported maintenance operations through inventory database administration, document management, and asset-tracking activities at PT GMF AeroAsia Tbk",
-    current: true,
-  },
-];
-
 // ─── Skills ───────────────────────────────────────────────────
 export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: "cloud-tools",
+    label: "Cloud and developer tools",
+    icon: "Cloud",
+    skills: [
+      { name: "Google Cloud Platform (GCP)", level: "expert" },
+      { name: "Google Cloud CLI", level: "advanced" },
+      { name: "Git", level: "advanced" },
+      { name: "Docker", level: "advanced" },
+      { name: "Grafana", level: "advanced" },
+      { name: "VS Code", level: "advanced" },
+    ],
+  },
+  {
+    id: "databases",
+    label: "Databases and cloud storage",
+    icon: "Database",
+    skills: [
+      { name: "PostgreSQL", level: "advanced" },
+      { name: "MySQL", level: "advanced" },
+      { name: "BigQuery", level: "advanced" },
+      { name: "Google Cloud Storage", level: "advanced" },
+    ],
+  },
   {
     id: "languages",
     label: "Languages",
@@ -101,7 +87,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: "frameworks",
-    label: "Frameworks & Libraries",
+    label: "Frameworks and libraries",
     icon: "Layers3",
     skills: [
       { name: "Pandas", level: "advanced" },
@@ -115,32 +101,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    id: "databases",
-    label: "Databases & Cloud Storage",
-    icon: "Database",
-    skills: [
-      { name: "PostgreSQL", level: "advanced" },
-      { name: "MySQL", level: "advanced" },
-      { name: "BigQuery", level: "advanced" },
-      { name: "Google Cloud Storage", level: "advanced" },
-    ],
-  },
-  {
-    id: "cloud-tools",
-    label: "Cloud & Developer Tools",
-    icon: "Cloud",
-    skills: [
-      { name: "Google Cloud Platform (GCP)", level: "expert" },
-      { name: "Google Cloud CLI", level: "advanced" },
-      { name: "Git", level: "advanced" },
-      { name: "Docker", level: "advanced" },
-      { name: "Grafana", level: "advanced" },
-      { name: "VS Code", level: "advanced" },
-    ],
-  },
-  {
     id: "other",
-    label: "Other",
+    label: "Areas of work",
     icon: "BriefcaseBusiness",
     skills: [
       { name: "Google Workspace", level: "advanced" },
@@ -153,7 +115,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: "soft-skills",
-    label: "Soft Skills",
+    label: "Soft skills",
     icon: "Users",
     skills: [
       { name: "Public Speaking", level: "advanced" },
@@ -226,8 +188,8 @@ export const EXPERIENCES: Experience[] = [
     description:
       "Supported managed cloud and data services by investigating ETL pipelines, troubleshooting infrastructure incidents, and maintaining proactive monitoring and operational reporting.",
     achievements: [
-      "Investigated and troubleshoot ETL pipelines and cloud infrastructure incidents to support service reliability.",
-      "Collaborated with another engineering teams to resolve production issues and minimize service downtime.",
+      "Investigated and troubleshot ETL pipelines and cloud infrastructure incidents to support service reliability.",
+      "Collaborated with other engineering teams to resolve production issues and minimize service downtime.",
       "Created operational reports and supported proactive monitoring using enterprise monitoring tools.",
     ],
     technologies: [
@@ -412,7 +374,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Google Cloud",
     credentialId: "eb7828d9-a276-4311-9386-159110d28234",
     credentialUrl: "https://www.credly.com/badges/eb7828d9-a276-4311-9386-159110d28234/linked_in_profile",
-    issueDate: "",
+    issueDate: "2024-03-26",
+    expiryDate: "2027-03-26",
     badgeColor: "#4285F4",
     level: "leader",
     description: "Google Cloud certification.",
@@ -424,7 +387,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Google Cloud",
     credentialId: "e89faca0-0fb3-45e7-9eef-1fee73f055bb",
     credentialUrl: "https://www.credly.com/badges/e89faca0-0fb3-45e7-9eef-1fee73f055bb/public_url",
-    issueDate: "",
+    issueDate: "2024-12-15",
+    expiryDate: "2027-12-15",
     badgeColor: "#0F9D58",
     level: "associate",
     description: "Google Cloud certification.",
@@ -436,7 +400,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Google Cloud",
     credentialId: "3fa2b1c2-51f7-487b-8c69-33733c3e6159",
     credentialUrl: "https://www.credly.com/badges/3fa2b1c2-51f7-487b-8c69-33733c3e6159/public_url",
-    issueDate: "",
+    issueDate: "2025-03-17",
+    expiryDate: "2027-03-17",
     badgeColor: "#4285F4",
     level: "professional",
     description: "Google Cloud certification.",
@@ -448,7 +413,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Google Cloud",
     credentialId: "a69675d5-b79a-461f-b79c-064ca0254ec3",
     credentialUrl: "https://www.credly.com/badges/a69675d5-b79a-461f-b79c-064ca0254ec3/public_url",
-    issueDate: "",
+    issueDate: "2024-12-26",
+    expiryDate: "2026-12-26",
     badgeColor: "#DB4437",
     level: "professional",
     description: "Google Cloud certification.",
@@ -460,7 +426,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Google Cloud",
     credentialId: "b302795c-d98d-4f49-9335-0e8c21e27172",
     credentialUrl: "https://www.credly.com/badges/b302795c-d98d-4f49-9335-0e8c21e27172/public_url",
-    issueDate: "",
+    issueDate: "2024-11-22",
+    expiryDate: "2026-11-22",
     badgeColor: "#F4B400",
     level: "professional",
     description: "Google Cloud certification.",
@@ -472,7 +439,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Google Cloud",
     credentialId: "ab140a45-a7ff-4142-8307-c1fe81bf2d7d",
     credentialUrl: "https://www.credly.com/badges/ab140a45-a7ff-4142-8307-c1fe81bf2d7d/public_url",
-    issueDate: "",
+    issueDate: "2024-09-27",
+    expiryDate: "2026-09-27",
     badgeColor: "#4285F4",
     level: "professional",
     description: "Google Cloud certification.",
@@ -484,7 +452,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Google Cloud",
     credentialId: "f6880f05-3a09-4a13-a5df-29589c924b6b",
     credentialUrl: "https://www.credly.com/badges/f6880f05-3a09-4a13-a5df-29589c924b6b/public_url",
-    issueDate: "",
+    issueDate: "2024-09-13",
+    expiryDate: "2026-09-13",
     badgeColor: "#4285F4",
     level: "professional",
     description: "Google Cloud certification.",
@@ -496,7 +465,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Google Cloud",
     credentialId: "5d360303-29c4-426c-835e-4a2ae14b8fcf",
     credentialUrl: "https://www.credly.com/badges/5d360303-29c4-426c-835e-4a2ae14b8fcf/public_url",
-    issueDate: "",
+    issueDate: "2025-07-18",
+    expiryDate: "2027-07-18",
     badgeColor: "#0F9D58",
     level: "professional",
     description: "Google Cloud certification.",
@@ -508,7 +478,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Google Cloud",
     credentialId: "3e44518a-de79-4713-ae6b-bd76f48f1094",
     credentialUrl: "https://www.credly.com/badges/3e44518a-de79-4713-ae6b-bd76f48f1094/public_url",
-    issueDate: "",
+    issueDate: "2025-05-09",
+    expiryDate: "2027-05-09",
     badgeColor: "#DB4437",
     level: "professional",
     description: "Google Cloud certification.",
@@ -517,6 +488,7 @@ export const CERTIFICATIONS: Certification[] = [
 
 // ─── Blog Posts ───────────────────────────────────────────────────────────────
 
+// Not shown on the site: none of these articles are published yet.
 export const BLOG_POSTS: BlogPost[] = [
   {
     id: "gke-best-practices",
@@ -609,43 +581,37 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
 ];
 
-// ─── GitHub Repos (Static Placeholders) ──────────────────────────────────────
+// ─── GitHub Repos ─────────────────────────────────────────────────────────────
 
 export const GITHUB_REPOS = [
   {
-    name: "gcp-terraform-modules",
-    description: "Production-ready Terraform modules for Google Cloud Platform including VPC, GKE, Cloud Run, and Cloud SQL.",
+    name: "gcp-secure-landing-zone-terraform",
+    description: "Google Cloud landing zone in Terraform, with VPC, IAM, logging, monitoring, and budget guardrails.",
     language: "HCL",
-    languageColor: "#844FBA",
-    stars: 48,
-    forks: 12,
-    url: "https://github.com/BlueDrians/gcp-secure-landing-zone-terraform",
+  },
+  {
+    name: "event-driven-logistics",
+    description: "Reference architecture for an event-driven logistics platform on Cloud Run, Pub/Sub, Cloud Functions, and BigQuery.",
+    language: "Python",
+  },
+  {
+    name: "cloud-run-app-prod",
+    description: "FastAPI backend on Cloud Run with Cloud SQL, Secret Manager, Cloud Build, and Terraform.",
+    language: "HCL",
+  },
+  {
+    name: "gcp-cost-optimization",
+    description: "Cost dashboard built on a simulated billing export, with BigQuery SQL, rightsizing recommendations, and budget alerts.",
+    language: "Python",
+  },
+  {
+    name: "well-architected-review",
+    description: "Toolkit for reviewing a cloud architecture, with questionnaires, a scoring model, and report templates.",
+    language: "Python",
   },
   {
     name: "naikkuy-android-project",
-    description: "An innovative Android mobile application providing efficient, secure, and user-friendly transportation solutions.",
-    language: "Javascript",
-    languageColor: "#cb171e",
-    stars: 31,
-    forks: 8,
-    url: "https://github.com/BlueDrians/naikkuy-android-project",
-  },
-  {
-    name: "cloud-run-blue-green",
-    description: "Automated blue/green deployments for Google Cloud Run using Cloud Build.",
-    language: "HCL",
-    languageColor: "#3572A5",
-    stars: 24,
-    forks: 5,
-    url: "https://github.com/BlueDrians/cloud-run-blue-green",
-  },
-  {
-    name: "gcp-cost-optimizer",
-    description: "CLI tool to analyze GCP billing data and suggest cost optimization opportunities using BigQuery.",
-    language: "Python",
-    languageColor: "#00ADD8",
-    stars: 19,
-    forks: 4,
-    url: "https://github.com/BlueDrians/gcp-cost-optimizer",
+    description: "Android app for transportation services.",
+    language: "Java",
   },
 ];

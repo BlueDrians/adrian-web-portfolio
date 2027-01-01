@@ -7,26 +7,24 @@ const SkillsSection = dynamic(() => import('@/components/sections/skills'));
 const ExperienceSection = dynamic(() => import('@/components/sections/experience'));
 const ProjectsSection = dynamic(() => import('@/components/sections/projects'));
 const CertificationsSection = dynamic(() => import('@/components/sections/certifications'));
-const BlogSection = dynamic(() => import('@/components/sections/blog'));
 const GitHubSection = dynamic(() => import('@/components/sections/github'));
 const ContactSection = dynamic(() => import('@/components/sections/contact'));
 const FooterSection = dynamic(() => import('@/components/sections/footer'));
-const AIAssistant = dynamic(() => import('@/components/ai-assistant'));
+const AskPanel = dynamic(() => import('@/components/ask-panel'));
 
 export default function Home() {
   return (
     <main className="relative">
       <HeroSection />
+      <ProjectsSection />
+      <ExperienceSection />
+      <CertificationsSection />
       <AboutSection />
       <SkillsSection />
-      <ExperienceSection />
-      <ProjectsSection />
-      <CertificationsSection />
-      <BlogSection />
       <GitHubSection />
       <ContactSection />
       <FooterSection />
-      <AIAssistant />
+      <AskPanel />
     </main>
   );
 }
