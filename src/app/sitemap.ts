@@ -1,11 +1,10 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://adrianmaulanayusup.dev';
-
   return [
     {
-      url: baseUrl,
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,

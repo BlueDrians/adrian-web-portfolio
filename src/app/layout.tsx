@@ -3,6 +3,7 @@ import { B612, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Navigation from "@/components/navigation";
+import { SITE_URL } from "@/lib/data";
 
 const b612 = B612({
   subsets: ["latin"],
@@ -15,7 +16,8 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://adrianmaulanayusup.dev"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "D's Web Portfolio",
   description:
     "Cloud Engineer / Architect passionate about secure, scalable cloud solutions. 9x Google Cloud certified. Try to be an adaptable person",
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     title: "Adrian Maulana Yusup | Cloud Engineer | Cloud Architect",
     description:
           "Cloud Engineer / Architect passionate about secure, scalable cloud solutions. 9x Google Cloud certified. Try to be an adaptable person",
-    url: "https://adrianmaulanayusup.dev",
+    url: SITE_URL,
     siteName: "Adrian Maulana Yusup Portfolio",
     locale: "en_US",
     type: "website",
@@ -50,7 +52,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Adrian Maulana Yusup",
-  url: "https://adrianmaulanayusup.dev",
+  url: SITE_URL,
   jobTitle: "Cloud Architect | Cloud Engineer",
   description:
     "Cloud Engineer / Architect passionate about secure, scalable cloud solutions. 9x Google Cloud certified. Try to be an adaptable person",
