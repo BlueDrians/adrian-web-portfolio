@@ -32,7 +32,15 @@ export function SiteShell({
   }
 
   return (
-    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} suppressHydrationWarning className={fonts}>
+    // The site has its own translations. Automatic ones turn names and terms
+    // such as API Gateway into something odd, so browsers are asked not to.
+    <html
+      lang={lang}
+      dir={lang === "ar" ? "rtl" : "ltr"}
+      translate="no"
+      suppressHydrationWarning
+      className={`${fonts} notranslate`}
+    >
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <script

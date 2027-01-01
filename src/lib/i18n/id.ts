@@ -1,6 +1,8 @@
 import type { Text } from "./en"
 
-/** Casual Indonesian, the way Adrian talks: gue and lo, tech words stay English. */
+/** Casual Indonesian, the way Adrian talks: gue and lo. Only the sentences are
+    translated. Roles, brands, project titles, skills and technical terms stay
+    in English, also inside a sentence. */
 export const id: Text = {
   meta: {
     title: "Portfolio Adrian",
@@ -120,43 +122,22 @@ export const id: Text = {
   person: {
     name: "Adrian Maulana Yusup",
     firstName: "Adrian",
-    bio: "Awalnya gue ngurusin perencanaan perawatan pesawat di GMF AeroAsia. Terus nyemplung ke data pipeline dan Google Cloud di Smartnet Magna Global, dari anak magang data engineer jadi cloud architect, nggak sampai setahun. Sekarang gue konsultan IT di Yatama Group, pegang layanan drone, pemetaan spasial, sama transformasi digital.",
+    bio: "Awalnya gue ngurusin maintenance planning pesawat di GMF AeroAsia. Terus nyemplung ke data pipeline dan Google Cloud di Smartnet Magna Global, dari Data Engineer Intern jadi Cloud Architect, nggak sampai setahun. Sekarang gue Information Technology Consultant di Yatama Group, pegang drone services, spatial mapping, sama digital transformation.",
     location: "Tangerang, Indonesia",
     availability: "Lagi terbuka buat peluang baru",
   },
-  skillGroups: {
-    "cloud-tools": "Cloud dan tools developer",
-    databases: "Database dan penyimpanan cloud",
-    languages: "Bahasa pemrograman",
-    frameworks: "Framework dan library",
-    other: "Bidang kerja",
-    "soft-skills": "Soft skill",
-  },
-  skillNames: {
-    "Cloud Architecture": "Arsitektur Cloud",
-    "Digital Transformation": "Transformasi Digital",
-    "AI Solutions": "Solusi AI",
-    Negotiation: "Negosiasi",
-    "Time Management": "Manajemen Waktu",
-    "Analytical & Critical Thinking": "Berpikir Analitis & Kritis",
-    Leadership: "Kepemimpinan",
-    Discipline: "Disiplin",
-    "Drone Services": "Layanan Drone",
-    "Spatial Mapping": "Pemetaan Spasial",
-    "Cloud Infrastructure": "Infrastruktur Cloud",
-    "Relational Databases": "Database Relasional",
-    "Inventory Database": "Database Inventaris",
-    "Asset Tracking": "Pelacakan Aset",
-  },
+  // Skills keep their English names
+  skillGroups: {},
+  skillNames: {},
   jobs: {
     "exp-5": {
-      type: "Full-time, usaha sendiri",
+      type: "Full-time, self-employed",
       location: "Tangerang, Indonesia",
       description:
-        "Nyusun dan ngejalanin strategi teknologi buat beberapa unit bisnis, fokusnya di layanan drone, pemetaan spasial, dan transformasi digital.",
+        "Nyusun dan ngejalanin strategi teknologi buat beberapa unit bisnis, fokusnya di drone services, spatial mapping, dan digital transformation.",
       achievements: [
         "Nyambungin teknologi ke operasional bisnis supaya kerja antartim lebih cepat dan nggak ribet.",
-        "Mimpin urusan teknis drone, mulai dari operasional, perawatan, servis, sampai ngelatih penggunanya.",
+        "Mimpin urusan teknis drone, mulai dari operasional, maintenance, servis, sampai ngelatih penggunanya.",
         "Nyari teknologi baru dan peluang digital yang bisa bantu bisnisnya terus tumbuh.",
       ],
     },
@@ -164,70 +145,70 @@ export const id: Text = {
       type: "Full-time",
       location: "Jakarta Selatan, Indonesia",
       description:
-        "Ngerancang dan masang solusi Google Cloud buat pelanggan enterprise, termasuk konsultasi, arsitektur solusi, workshop teknis, dan Proof of Concept.",
+        "Ngerancang dan masang solusi Google Cloud buat pelanggan enterprise, termasuk cloud consulting, solution architecture, technical workshop, dan Proof of Concept.",
       achievements: [
         "Ngerancang dan masang solusi Google Cloud sesuai kebutuhan tiap pelanggan enterprise.",
-        "Ngasih konsultasi cloud dan arsitektur solusi buat Google Cloud, Google Workspace, dan solusi berbasis AI.",
-        "Bareng tim lain ngerjain migrasi cloud, modernisasi infrastruktur, dan transformasi digital.",
-        "Ngisi workshop teknis, demo solusi, dan Proof of Concept (PoC) buat pelanggan enterprise.",
-        "Bantu pelanggan ngerapiin arsitektur cloud mereka biar lebih aman, kenceng, gampang digedein, dan hemat biaya.",
+        "Ngasih cloud consulting dan solution architecture buat Google Cloud, Google Workspace, dan AI solutions.",
+        "Bareng tim lain ngerjain cloud migration, infrastructure modernization, dan digital transformation.",
+        "Ngisi technical workshop, demo solusi, dan Proof of Concept (PoC) buat pelanggan enterprise.",
+        "Bantu pelanggan ngerapiin cloud architecture mereka biar lebih aman, kenceng, gampang digedein, dan hemat biaya.",
       ],
     },
     "exp-3": {
       type: "Full-time",
       location: "Jakarta Selatan, Indonesia",
       description:
-        "Jagain layanan cloud dan data: nelusurin masalah di pipeline ETL, beresin gangguan infrastruktur, plus ngurus monitoring dan laporan operasional.",
+        "Jagain managed services buat cloud dan data: nelusurin masalah di ETL pipeline, beresin incident di infrastruktur, plus ngurus monitoring dan laporan operasional.",
       achievements: [
-        "Nelusurin dan beresin masalah di pipeline ETL dan infrastruktur cloud supaya layanannya tetap stabil.",
+        "Nelusurin dan beresin masalah di ETL pipeline dan cloud infrastructure supaya layanannya tetap stabil.",
         "Kerja bareng tim engineering lain buat nyelesain masalah di production dan nekan downtime.",
         "Bikin laporan operasional dan mantau sistem pakai tools monitoring enterprise, jadi masalah ketahuan lebih awal.",
       ],
     },
     "exp-2": {
-      type: "Magang",
+      type: "Internship",
       location: "Jakarta Selatan, Indonesia",
       description:
-        "Bikin dan ngoptimalin pipeline ETL buat ngolah dan nyatuin data enterprise, pakai SQL, Talend, dan database relasional.",
+        "Bikin dan ngoptimalin ETL pipeline buat ngolah dan nyatuin data enterprise, pakai SQL, Talend, dan relational database.",
       achievements: [
-        "Bikin dan ngoptimalin pipeline ETL buat ngolah dan nyatuin data enterprise.",
-        "Pakai SQL, Talend, dan database relasional buat integrasi dan migrasi data.",
-        "Bantu validasi data, nyari sumber masalah, dan ngebut-in prosesnya.",
+        "Bikin dan ngoptimalin ETL pipeline buat ngolah dan nyatuin data enterprise.",
+        "Pakai SQL, Talend, dan relational database buat data integration dan data migration.",
+        "Bantu data validation, troubleshooting, dan performance optimization.",
         "Bareng tim data engineering naikin kualitas data dan bikin kerjaan lebih efisien.",
       ],
     },
     "exp-1": {
-      type: "Magang",
+      type: "Internship",
       location: "Tangerang, Indonesia",
       description:
-        "Bantu perencanaan perawatan dan inventaris lewat pengelolaan database, dokumen, dan pelacakan aset yang rapi.",
+        "Bantu maintenance planning dan urusan inventory lewat database, document management, dan asset tracking yang rapi.",
       achievements: [
-        "Ngelola dan update database inventaris perawatan, dengan akurasi catatan operasional 100%.",
-        "Bantu koordinasi antardepartemen lewat pengelolaan dokumen, termasuk MD Sheet dan Equipment Tag.",
-        "Bikin data pelacakan aset lebih akurat buat jadwal perawatan dan perencanaan inventaris.",
+        "Ngelola dan update database maintenance inventory, dengan akurasi catatan operasional 100%.",
+        "Bantu koordinasi antardepartemen lewat document management, termasuk MD Sheet dan Equipment Tag.",
+        "Bikin data asset tracking lebih akurat buat maintenance scheduling dan inventory planning.",
       ],
     },
   },
   work: {
     "proj-1": {
-      title: "Chatbot RAG Serverless",
+      title: "Serverless RAG Chatbot",
       description:
-        "Chatbot serverless berbasis Retrieval-Augmented Generation (RAG). Dokumennya diambil dari Amazon S3, diolah dan dijadiin embedding di AWS Lambda, terus vektornya disimpan di Qdrant.",
+        "Chatbot serverless berbasis Retrieval-Augmented Generation (RAG). Dokumennya diambil dari Amazon S3, diolah dan dijadiin embedding di AWS Lambda, terus vector-nya disimpan di Qdrant.",
       longDescription:
-        "Chatbot RAG serverless yang lagi gue bangun. Dokumen masuk lewat Amazon S3 dan AWS Lambda, vektornya disimpan di Qdrant. Pas ada pertanyaan, sistem nyari konteks yang nyambung, masukin ke prompt LLM, terus balikin jawaban yang ada dasarnya lewat API Gateway. Infrastruktur dan deployment-nya otomatis pakai Terraform dan GitHub Actions. Buat keamanan dan pemantauan, ada log CloudWatch dan IAM dengan akses seperlunya aja.",
+        "Serverless RAG chatbot yang lagi gue bangun. Dokumen masuk lewat Amazon S3 dan AWS Lambda, vector-nya disimpan di Qdrant. Pas ada pertanyaan, sistem nyari konteks yang nyambung, masukin ke prompt LLM, terus balikin jawaban yang ada dasarnya lewat API Gateway. Infrastruktur dan deployment-nya otomatis pakai Terraform dan GitHub Actions. Buat security dan observability, ada CloudWatch logging dan least-privilege IAM.",
       highlights: [
-        "Pipeline serverless buat masukin dokumen ke RAG",
-        "Pencarian vektor pakai Qdrant supaya jawabannya ada dasarnya",
+        "Serverless pipeline buat document ingestion ke RAG",
+        "Vector retrieval pakai Qdrant supaya jawabannya ada dasarnya",
         "Infrastruktur dan deployment otomatis pakai Terraform dan GitHub Actions",
-        "IAM dengan akses seperlunya dan pemantauan lewat CloudWatch",
+        "Least-privilege IAM dan observability lewat CloudWatch",
       ],
     },
     "proj-2": {
-      title: "Integrasi Google Maps buat Logistik & Rute",
+      title: "Google Maps Integration for Logistics & Routing",
       description:
-        "Perencanaan dan integrasi Google Maps API buat ngelacak logistik dan ngitung rute di internal perusahaan.",
+        "Planning dan integrasi Google Maps API buat logistics tracking dan route calculation di internal perusahaan.",
       longDescription:
-        "Gue nyiapin ruang lingkup dan perkiraan pemakaian Google Maps API buat pelacakan logistik dan perhitungan rute internal sebuah operator. Gue juga bantu perencanaan teknis dan bisnisnya, dari kapasitas sampai biaya API, sekalian bikin perencanaan rute lebih akurat lewat data lokasi.",
+        "Gue nyiapin ruang lingkup dan perkiraan pemakaian Google Maps API buat logistics tracking dan route calculation internal sebuah operator. Gue juga bantu perencanaan teknis dan bisnisnya, dari kapasitas sampai biaya API, sekalian bikin perencanaan rute lebih akurat lewat fitur location-based.",
       highlights: [
         "Nganalisis ruang lingkup Google Maps API dan perkiraan pemakaiannya",
         "Ngoptimalin arsitektur API supaya biayanya nggak jebol",
@@ -235,19 +216,19 @@ export const id: Text = {
       ],
     },
     "proj-3": {
-      title: "PoC Keamanan & Kepatuhan Google Workspace",
+      title: "Google Workspace Security & Compliance PoC",
       description:
-        "Proof of Concept aturan berbagi dokumen yang lebih ketat, supaya akses dokumen antardepartemen lebih kekontrol.",
+        "Proof of Concept restricted sharing policy, supaya akses dokumen antardepartemen lebih kekontrol.",
       longDescription:
-        "Gue ngejalanin Proof of Concept Google Workspace buat salah satu perusahaan FMCG besar, fokusnya di aturan berbagi yang dibatasi. Gue nyiapin dokumentasi teknis dan saran penerapannya, sambil mastiin pengaturan keamanannya nyambung sama aturan kepatuhan internal mereka.",
+        "Gue ngejalanin Proof of Concept Google Workspace buat salah satu perusahaan FMCG besar, fokusnya di restricted sharing policy. Gue nyiapin dokumentasi teknis dan saran penerapannya, sambil mastiin security configuration-nya nyambung sama aturan compliance internal mereka.",
       highlights: [
-        "Nguji alur berbagi yang dibatasi supaya akses dokumen lebih kekontrol",
-        "Nyusun roadmap teknis penerapan dan praktik keamanan terbaik",
-        "Mastiin pengaturan Workspace sesuai standar kepatuhan perusahaan",
+        "Nguji alur restricted sharing supaya akses dokumen lebih kekontrol",
+        "Nyusun roadmap teknis penerapan dan security best practices",
+        "Mastiin pengaturan Workspace sesuai standar compliance perusahaan",
       ],
     },
     "proj-4": {
-      title: "Arsitektur SSL Termination & Load Balancing di GCP",
+      title: "GCP SSL Termination & Load Balancing Architecture",
       description:
         "Rancangan arsitektur GCP buat SSL termination dan load balancing yang aman, dengan biaya dan performa yang tetap dijaga.",
       longDescription:
@@ -259,31 +240,31 @@ export const id: Text = {
       ],
     },
     "proj-5": {
-      title: "Aplikasi Chatbot AI di HP",
+      title: "AI Chatbot Mobile App",
       description:
         "Aplikasi chatbot AI buat Android, dibikin pakai Flutter dan disambungin ke Firebase dan Gemini API.",
       longDescription:
-        "Gue bikin aplikasi chatbot Android pakai Flutter dan Dart. Firebase ngurus login dan penyimpanan data, sedangkan jawabannya dari Gemini API. Di dalamnya ada tampilan chat yang dinamis, pengelolaan pesan, status loading, format waktu, dan animasi pas pesan muncul. Lingkungan kerjanya gue siapin pakai Flutter, Dart, Android Studio, dan dependensi pendukungnya.",
+        "Gue bikin aplikasi chatbot Android pakai Flutter dan Dart. Firebase ngurus authentication dan data storage, sedangkan jawabannya dari Gemini API. Di dalamnya ada chat UI yang dinamis, message handling, loading state, format timestamp, dan animasi pas pesan muncul. Development environment-nya gue siapin pakai Flutter, Dart, Android Studio, dan dependency pendukungnya.",
       highlights: [
         "Bikin aplikasi chatbot AI buat Android pakai Flutter",
-        "Nyambungin Firebase buat login dan penyimpanan data",
+        "Nyambungin Firebase buat authentication dan data storage",
         "Nyambungin Gemini API buat jawaban chatbot",
-        "Bikin tampilan chat yang dinamis, lengkap sama riwayat pesan dan status loading",
-        "Nambahin animasi pergantian pesan pakai AnimatedSwitcher",
+        "Bikin chat UI yang dinamis, lengkap sama message history dan loading state",
+        "Nambahin transisi pesan pakai AnimatedSwitcher",
       ],
     },
   },
   repos: {
     "gcp-secure-landing-zone-terraform":
-      "Landing zone Google Cloud pakai Terraform, udah termasuk VPC, IAM, logging, monitoring, dan pengaman budget.",
+      "Landing zone Google Cloud pakai Terraform, udah termasuk VPC, IAM, logging, monitoring, dan budget guardrails.",
     "event-driven-logistics":
-      "Contoh arsitektur platform logistik berbasis event di Cloud Run, Pub/Sub, Cloud Functions, dan BigQuery.",
+      "Reference architecture event-driven buat platform logistik di Cloud Run, Pub/Sub, Cloud Functions, dan BigQuery.",
     "cloud-run-app-prod":
       "Backend FastAPI di Cloud Run, pakai Cloud SQL, Secret Manager, Cloud Build, dan Terraform.",
     "gcp-cost-optimization":
-      "Dashboard biaya dari data billing simulasi, isinya SQL BigQuery, saran rightsizing, dan peringatan budget.",
+      "Dashboard biaya dari data billing simulasi, isinya SQL BigQuery, saran rightsizing, dan budget alert.",
     "well-architected-review":
-      "Perlengkapan buat nge-review arsitektur cloud: daftar pertanyaan, model penilaian, dan template laporan.",
+      "Perlengkapan buat nge-review cloud architecture: daftar pertanyaan, scoring model, dan template laporan.",
     "naikkuy-android-project": "Aplikasi Android buat layanan transportasi.",
   },
 }

@@ -71,5 +71,7 @@ export function getMetadata(lang: Lang): Metadata {
     },
     twitter: { card: "summary_large_image", title: socialTitle, description },
     robots: "index, follow",
+    // Stops the browser from offering its own translation
+    other: { google: "notranslate" },
   }
 }
