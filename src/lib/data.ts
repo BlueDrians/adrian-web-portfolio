@@ -12,7 +12,7 @@
 // ─── Site ────────────────────────────────────────────────────────────────────
 
 /** Public address, without a slash at the end. Change it here when the domain changes. */
-export const SITE_URL = "https://adrian-web-portfolio.vercel.app";
+export const SITE_URL = "https://mydrian.online";
 
 // ─── Navigation ──────────────────────────────────────────────────────────────
 
