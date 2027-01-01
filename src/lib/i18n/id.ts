@@ -34,6 +34,7 @@ export const id: Text = {
     resume: "Download CV",
     route: "Perjalanan karier, dari yang paling lama",
   },
+  loading: { label: "System initializing...", wait: "Please wait", skip: "Langsung masuk aja" },
   duel: { watch: "Tonton duelnya", back: "Balik ke halaman" },
   projects: {
     details: "Lihat detailnya",

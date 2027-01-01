@@ -57,7 +57,7 @@ English is at `/`, Indonesian at `/id` and Arabic, which runs right to left, at 
 
 ## Robot duel
 
-The home page plays a robot fight behind its content. `src/components/duel-stage.tsx` turns the scroll position into a moment of the fight, `src/lib/duel/story.ts` says what happens when, and `robot.ts`, `effects.ts` and `scene.ts` draw it with Three.js. The `data-duel` gaps in `src/app/page.tsx` tie moments to places on the page.
+The home page plays a robot fight behind its content. `src/components/duel-stage.tsx` turns the scroll position into a moment of the fight, `src/lib/duel/story.ts` says what happens when, and `robot.ts`, `effects.ts` and `scene.ts` draw it with Three.js. The `data-duel` gaps in `src/components/home-page.tsx` tie moments to places on the page. `src/components/loading-screen.tsx` covers the page until the robots have loaded.
 
 ## 3D terrain
 

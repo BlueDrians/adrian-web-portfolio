@@ -73,14 +73,15 @@ const AIR = `
     return pow(mix(night, dawn, day), vec3(2.2));
   }`
 
-export async function createDuel(canvas: HTMLCanvasElement) {
+/** Says with onFile when one of its two files has arrived */
+export async function createDuel(canvas: HTMLCanvasElement, onFile: () => void) {
   const renderer = new WebGLRenderer({ canvas, failIfMajorPerformanceCaveat: true })
   renderer.autoClear = false
   renderer.shadowMap.enabled = true
   renderer.shadowMap.autoUpdate = false
   const [geometry, texture] = await Promise.all([
-    loadGeometry(),
-    new TextureLoader().loadAsync("/terrain/bromo-terrain.webp"),
+    loadGeometry().finally(onFile),
+    new TextureLoader().loadAsync("/terrain/bromo-terrain.webp").finally(onFile),
   ]).catch((error) => {
     renderer.dispose()
     throw error

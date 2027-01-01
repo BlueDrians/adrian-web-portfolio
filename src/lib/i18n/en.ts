@@ -36,6 +36,7 @@ export const en = {
     resume: "Download resume",
     route: "Career so far, oldest first",
   },
+  loading: { label: "System initializing...", wait: "Please wait", skip: "Skip" },
   duel: { watch: "Watch the fight", back: "Show the page" },
   projects: {
     details: "View details",

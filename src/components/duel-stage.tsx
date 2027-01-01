@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { LoadingScreen } from "@/components/loading-screen"
 import { useSite } from "@/components/site-provider"
 
 /** The robot fight behind the page. Scrolling down plays it, scrolling up
@@ -11,18 +12,21 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
   const contentRef = useRef<HTMLDivElement>(null)
   const readingRef = useRef<{ section: Element; top: number } | null>(null)
   const [ready, setReady] = useState(false)
+  // From 0 to 100, or null when the robots will not come
+  const [progress, setProgress] = useState<number | null>(0)
   const [watching, setWatching] = useState(false)
 
   useEffect(() => {
     const canvas = canvasRef.current
     const content = contentRef.current
     if (!canvas || !content) return
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const giveUp = () => setProgress(null)
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return giveUp()
     const { deviceMemory = 8, connection } = navigator as Navigator & {
       deviceMemory?: number
       connection?: { saveData?: boolean }
     }
-    if (deviceMemory < 4 || connection?.saveData) return
+    if (deviceMemory < 4 || connection?.saveData) return giveUp()
 
     type Duel = Awaited<ReturnType<typeof import("@/lib/duel/scene").createDuel>>
     let duel: Duel | null = null
@@ -40,7 +44,10 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
       const stops = [...content.querySelectorAll<HTMLElement>("[data-duel]")].map(
         (element): [number, number] => {
           const box = element.getBoundingClientRect()
-          return [box.top + scrollY + box.height / 2 - innerHeight / 2, Number(element.dataset.duel)]
+          return [
+            box.top + scrollY + box.height / 2 - innerHeight / 2,
+            Number(element.dataset.duel),
+          ]
         },
       )
       marks = [[0, 0], ...stops, [Math.max(end, 1), 1]]
@@ -74,6 +81,7 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
       rewind += ((turning ? 1 : 0) - rewind) * (1 - (turning ? 0.84 : 0.95) ** step)
       if (!turning && rewind < 0.01) rewind = 0
       duel.draw(shown, rewind)
+      setProgress(100)
       if (shown !== target || rewind > 0) frame = requestAnimationFrame(render)
     }
     const request = () => {
@@ -92,7 +100,11 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
     }
 
     import("@/lib/duel/scene")
-      .then(({ createDuel }) => (removed ? null : createDuel(canvas)))
+      .then(({ createDuel }) => {
+        if (removed) return null
+        setProgress(40)
+        return createDuel(canvas, () => setProgress((done) => (done ?? 0) + 25))
+      })
       .then((created) => {
         if (removed) return created?.dispose()
         duel = created
@@ -100,13 +112,12 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
         const section = [...content.querySelectorAll("section[id]")].findLast(
           (element) => element.getBoundingClientRect().top < innerHeight / 2,
         )
-        readingRef.current = section
-          ? { section, top: section.getBoundingClientRect().top }
-          : null
+        readingRef.current = section ? { section, top: section.getBoundingClientRect().top } : null
         setReady(true)
       })
+      // Without WebGL the still picture stays
       .catch(() => {
-        // Without WebGL the still picture stays
+        if (!removed) giveUp()
       })
 
     // Opening a job makes the page longer
@@ -139,20 +150,28 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
   }, [ready])
 
   return (
-    <div className="duel" data-ready={ready} data-watching={watching}>
-      <canvas ref={canvasRef} aria-hidden="true" className="duel-canvas" />
-      <div ref={contentRef} className="duel-content" inert={watching}>
-        {children}
+    <>
+      <LoadingScreen progress={progress} />
+      <div
+        className="duel"
+        data-loading={progress !== null && !ready}
+        data-ready={ready}
+        data-watching={watching}
+      >
+        <canvas ref={canvasRef} aria-hidden="true" className="duel-canvas" />
+        <div ref={contentRef} className="duel-content" inert={watching}>
+          {children}
+        </div>
+        {ready && (
+          <button
+            type="button"
+            onClick={() => setWatching(!watching)}
+            className="fixed bottom-20 end-4 z-40 sm:bottom-6 sm:start-6 sm:end-auto sm:h-12 inline-flex h-11 items-center rounded-[4px] bg-paper px-4 font-display text-sm text-ink transition-colors duration-150 hover:bg-ink hover:text-paper"
+          >
+            {watching ? t.duel.back : t.duel.watch}
+          </button>
+        )}
       </div>
-      {ready && (
-        <button
-          type="button"
-          onClick={() => setWatching(!watching)}
-          className="fixed bottom-20 end-4 z-40 sm:bottom-6 sm:start-6 sm:end-auto sm:h-12 inline-flex h-11 items-center rounded-[4px] bg-paper px-4 font-display text-sm text-ink transition-colors duration-150 hover:bg-ink hover:text-paper"
-        >
-          {watching ? t.duel.back : t.duel.watch}
-        </button>
-      )}
-    </div>
+    </>
   )
 }

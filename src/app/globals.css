@@ -369,8 +369,116 @@ html:has(.duel) .theme-toggle {
   display: none;
 }
 
+/* Covers the page until the robots are there, then opens from the reactor */
+@property --opening {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.loading-screen {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: #0c1828;
+  /* The robot fills the height; its chest is in the middle of the screen */
+  --robot: clamp(36rem, 100lvh, 66rem);
+  /* A slow connection, or a page without JavaScript, is not kept waiting */
+  animation: loading-timeout 400ms ease-out 12s forwards;
+}
+
+.loading-robot,
+.loading-reactor {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.loading-robot {
+  width: calc(var(--robot) * 7 / 6);
+  height: var(--robot);
+  background: url('/images/robot-off.webp') center / 100% 100%;
+  opacity: 0.6;
+  mask: linear-gradient(#000 55%, transparent 88%);
+}
+
+.loading-robot-on {
+  background-image: url('/images/robot-on.webp');
+  opacity: calc(var(--power) * 0.75);
+}
+
+.loading-reactor {
+  width: calc(var(--robot) * 0.2);
+  height: calc(var(--robot) * 0.2);
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--power) * 90px) calc(var(--power) * 22px) rgb(95 208 245 / 0.45);
+}
+
+.loading-coil {
+  fill: #1b2a3f;
+  transition: fill 200ms ease-out;
+}
+
+.loading-coil[data-lit='true'] {
+  fill: #a9ecff;
+}
+
+.loading-core {
+  opacity: calc(0.12 + var(--power) * 0.88);
+  animation: loading-stutter 900ms linear 150ms;
+}
+
+/* The core fails twice before it catches, once */
+@keyframes loading-stutter {
+  0%, 24%, 62% { opacity: 0.12; }
+  12%, 44% { opacity: 0.7; }
+}
+
+.loading-words {
+  position: absolute;
+  inset: auto 1.25rem clamp(1.5rem, 7svh, 5rem);
+  text-align: center;
+}
+
+.loading-screen[data-leaving='true'] {
+  pointer-events: none;
+  mask: radial-gradient(circle at 50% 51%, transparent var(--opening), #000 calc(var(--opening) + 1px));
+  animation: loading-open 900ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+@keyframes loading-timeout {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes loading-open {
+  to {
+    --opening: 80vmax;
+  }
+}
+
+html[data-no-loading] .loading-screen {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen {
+    display: none;
+  }
+}
+
 .duel {
   isolation: isolate;
+}
+
+/* A link to a section arrives there at once, before the robots add their gaps */
+html:has(.duel[data-loading='true']) {
+  scroll-behavior: auto;
 }
 
 .duel-canvas {

@@ -4,6 +4,7 @@ import { useRef } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { EXPERIENCES } from "@/lib/data"
+import { isPageCovered, PAGE_OPENED } from "@/components/loading-screen"
 import { useSite } from "@/components/site-provider"
 import { formatPeriod } from "@/lib/i18n/format"
 import { cn } from "@/lib/utils"
@@ -67,34 +68,43 @@ export function CareerRoute() {
         const list = root.current
         if (!list) return
 
-        gsap.fromTo(
+        const route = gsap.timeline({ paused: true })
+        route.fromTo(
           list,
           { "--drawn": "0%" },
-          { "--drawn": "100%", duration: DRAW_SECONDS, ease: "power2.inOut" }
+          { "--drawn": "100%", duration: DRAW_SECONDS, ease: "power2.inOut" },
+          0
         )
 
         const reachedAt = STOPS.map((stop) => timeAt(stop.x / 100) * DRAW_SECONDS)
 
         gsap.utils.toArray<HTMLElement>("[data-node]", list).forEach((node, i) => {
-          gsap.fromTo(
+          route.fromTo(
             node,
             { scale: 0 },
-            { scale: 1, duration: 0.25, ease: "power2.out", delay: reachedAt[i] }
+            { scale: 1, duration: 0.25, ease: "power2.out" },
+            reachedAt[i]
           )
         })
 
         gsap.utils.toArray<HTMLElement>("[data-segment]", list).forEach((segment, i) => {
-          gsap.fromTo(
+          route.fromTo(
             segment,
             { scaleY: 0 },
             {
               scaleY: 1,
               duration: reachedAt[i + 1] - reachedAt[i],
               ease: "none",
-              delay: reachedAt[i],
-            }
+            },
+            reachedAt[i]
           )
         })
+
+        // Nobody would see it behind the loading screen
+        const play = () => route.play()
+        if (!isPageCovered()) play()
+        addEventListener(PAGE_OPENED, play, { once: true })
+        return () => removeEventListener(PAGE_OPENED, play)
       })
     },
     { scope: root }
