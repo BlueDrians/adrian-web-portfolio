@@ -3,10 +3,12 @@
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useSite } from "@/components/site-provider";
 import { motion } from "motion/react";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const { t } = useSite();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -21,7 +23,7 @@ export function ThemeToggle() {
     <button
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className="theme-toggle relative inline-flex h-11 w-11 items-center justify-center rounded-[4px] bg-transparent hover:bg-line/20 transition-colors"
-      aria-label="Toggle theme"
+      aria-label={t.toggleTheme}
     >
       <motion.div
         initial={false}

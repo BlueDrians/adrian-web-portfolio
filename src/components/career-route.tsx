@@ -4,7 +4,9 @@ import { useRef } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { EXPERIENCES } from "@/lib/data"
-import { cn, formatPeriod } from "@/lib/utils"
+import { useSite } from "@/components/site-provider"
+import { formatPeriod } from "@/lib/i18n/format"
+import { cn } from "@/lib/utils"
 
 gsap.registerPlugin(useGSAP)
 
@@ -35,13 +37,9 @@ const span = monthIndex(ordered[ordered.length - 1].startDate) - first
 const STOPS = ordered.map((job, i) => {
   const start = monthIndex(job.startDate)
   const next = ordered[i + 1]
-  const isCurrent = job.endDate === "Present"
   return {
     id: job.id,
-    role: job.role.split(" | ")[0],
-    company: job.company,
-    dates: formatPeriod(job.startDate, job.endDate),
-    isCurrent,
+    isCurrent: job.endDate === "Present",
     x: ((start - first) / span) * 100,
     monthsToNext: next ? monthIndex(next.startDate) - start : 0,
     ...PLACEMENT[i % PLACEMENT.length],
@@ -58,6 +56,7 @@ function timeAt(fraction: number) {
 }
 
 export function CareerRoute() {
+  const { t, jobs } = useSite()
   const root = useRef<HTMLOListElement>(null)
 
   useGSAP(
@@ -104,14 +103,14 @@ export function CareerRoute() {
   return (
     <ol
       ref={root}
-      aria-label="Career so far, oldest first"
+      aria-label={t.hero.route}
       className="career-route relative lg:h-[350px]"
     >
       <li aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
         <svg
           viewBox="0 0 100 350"
           preserveAspectRatio="none"
-          className="career-route-line h-full w-full overflow-visible"
+          className="career-route-line h-full w-full overflow-visible rtl:-scale-x-100"
         >
           <polyline
             points={LINE}
@@ -126,6 +125,7 @@ export function CareerRoute() {
 
       {STOPS.map((stop, i) => {
         const isLast = i === STOPS.length - 1
+        const job = jobs.find((item) => item.id === stop.id)!
         return (
           <li
             key={stop.id}
@@ -137,7 +137,7 @@ export function CareerRoute() {
               } as React.CSSProperties
             }
             className={cn(
-              "relative pl-9 lg:absolute lg:left-(--x) lg:top-(--y) lg:p-0",
+              "relative ps-9 lg:absolute lg:start-(--x) lg:top-(--y) lg:p-0",
               !isLast && "pb-[calc(1.5rem+var(--gap))]"
             )}
           >
@@ -145,14 +145,14 @@ export function CareerRoute() {
               <span
                 aria-hidden="true"
                 data-segment
-                className="career-route-segment absolute bottom-[-0.75rem] left-[5.5px] top-3 w-[3px] origin-top bg-route lg:hidden"
+                className="career-route-segment absolute bottom-[-0.75rem] start-[5.5px] top-3 w-[3px] origin-top bg-route lg:hidden"
               />
             )}
             <span
               aria-hidden="true"
               data-node
               className={cn(
-                "career-route-node absolute left-0 z-20 top-[5px] size-3.5 rounded-full border-[3px] border-route! lg:-left-[7px] lg:-top-[7px]",
+                "career-route-node absolute start-0 z-20 top-[5px] size-3.5 rounded-full border-[3px] border-route! lg:-start-[7px] lg:-top-[7px]",
                 stop.isCurrent ? "bg-route" : "bg-paper"
               )}
             />
@@ -160,15 +160,15 @@ export function CareerRoute() {
               className={cn(
                 "career-route-label w-fit lg:absolute lg:w-max",
                 stop.label === "below"
-                  ? "lg:left-0 lg:top-4"
-                  : "lg:bottom-4 lg:right-0 lg:text-right"
+                  ? "lg:start-0 lg:top-4"
+                  : "lg:bottom-4 lg:end-0 lg:text-end"
               )}
             >
               <p className="font-display text-base font-bold leading-snug text-ink">
-                {stop.role}
+                {job.role.split(" | ")[0]}
               </p>
-              <p className="text-base leading-snug text-ink-2">{stop.company}</p>
-              <p className="text-base leading-snug text-ink-2">{stop.dates}</p>
+              <p className="text-base leading-snug text-ink-2">{job.company}</p>
+              <p className="text-base leading-snug text-ink-2">{formatPeriod(job.startDate, job.endDate, t)}</p>
             </div>
           </li>
         )

@@ -1,4 +1,6 @@
 import type { ContributionCalendar, ContributionDay } from "@/lib/github"
+import type { Site } from "@/lib/i18n"
+import { fill, formatMonth } from "@/lib/i18n/format"
 
 const CELL = 12
 const STEP = 14
@@ -11,12 +13,13 @@ const LEVEL_FILL: Record<ContributionDay["contributionLevel"], string> = {
   FOURTH_QUARTILE: "var(--route)",
 }
 
-const format = (date: string, options: Intl.DateTimeFormatOptions) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { ...options, timeZone: "UTC" })
-
-const plural = (count: number) => `${count.toLocaleString("en-US")} contribution${count === 1 ? "" : "s"}`
-
-export function ContributionChart({ calendar }: { calendar: ContributionCalendar }) {
+export function ContributionChart({
+  calendar,
+  site: { lang, t },
+}: {
+  calendar: ContributionCalendar
+  site: Site
+}) {
   const { weeks, totalContributions } = calendar
 
   const months = new Map<string, { label: string; week: number; total: number }>()
@@ -33,17 +36,19 @@ export function ContributionChart({ calendar }: { calendar: ContributionCalendar
     (month, index, all) => (all[index + 1]?.week ?? weeks.length) - month.week >= 3,
   )
   const summary = [...months.values()]
-    .map((month) => `${format(month.label, { month: "long", year: "numeric" })}: ${month.total}`)
-    .join(", ")
+    .map((month) => `${formatMonth(month.label, t)}: ${month.total}`)
+    .join(t.comma)
 
   return (
     <figure>
       <figcaption className="text-[1.0625rem]">
-        {plural(totalContributions)} in the last year
+        {fill(totalContributions === 1 ? t.github.yearOne : t.github.yearOther, {
+          count: totalContributions.toLocaleString(lang === "id" ? "id-ID" : "en-US"),
+        })}
       </figcaption>
       <svg
         role="img"
-        aria-label={`Contributions per month. ${summary}.`}
+        aria-label={fill(t.github.perMonth, { summary })}
         viewBox={`0 0 ${weeks.length * STEP - (STEP - CELL)} ${7 * STEP - (STEP - CELL)}`}
         className="mt-4 block w-full"
       >
@@ -58,29 +63,32 @@ export function ContributionChart({ calendar }: { calendar: ContributionCalendar
               style={{ fill: LEVEL_FILL[day.contributionLevel] }}
             >
               <title>
-                {`${plural(day.contributionCount)} on ${format(day.date, { month: "long", day: "numeric", year: "numeric" })}`}
+                {fill(day.contributionCount === 1 ? t.github.dayOne : t.github.dayOther, {
+                  count: day.contributionCount,
+                  date: `${Number(day.date.slice(8))} ${formatMonth(day.date, t)}`,
+                })}
               </title>
             </rect>
           )),
         )}
       </svg>
-      <div aria-hidden="true" className="relative mt-2 h-5 text-sm text-ink-2">
+      <div aria-hidden="true" dir="ltr" className="relative mt-2 h-5 text-sm text-ink-2">
         {labels.map((month, index) => (
           <span
             key={month.label}
             className={`absolute ${index % 3 === 0 ? "" : "max-sm:hidden"}`}
             style={{ left: `${(month.week / weeks.length) * 100}%` }}
           >
-            {format(month.label, { month: "short" })}
+            {t.months[Number(month.label.slice(5, 7)) - 1]}
           </span>
         ))}
       </div>
       <div aria-hidden="true" className="mt-3 flex items-center gap-1 text-sm text-ink-2">
-        <span className="mr-1">Fewer</span>
+        <span className="me-1">{t.github.fewer}</span>
         {Object.values(LEVEL_FILL).map((fill) => (
           <span key={fill} className="size-3" style={{ background: fill }} />
         ))}
-        <span className="ml-1">More</span>
+        <span className="ms-1">{t.github.more}</span>
       </div>
     </figure>
   )

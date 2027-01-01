@@ -71,6 +71,21 @@ html:has(.duel),
   --on-route: #13233a;
 }
 
+/* Arabic: its own fonts after the Latin ones, more room between lines, and no
+   letter spacing because the letters join. */
+:root:lang(ar) {
+  --font-b612: var(--font-b612-latin), var(--font-kufi);
+  --font-source-sans: var(--font-source-sans-latin), var(--font-plex-arabic);
+}
+
+:lang(ar) * {
+  letter-spacing: 0 !important;
+}
+
+:lang(ar) :is(h1, h2, h3) {
+  line-height: 1.4;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

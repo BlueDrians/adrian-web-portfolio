@@ -3,16 +3,12 @@
 import { useEffect, useRef, useState } from "react"
 import * as Dialog from "@radix-ui/react-dialog"
 import { X } from "lucide-react"
+import { useSite } from "@/components/site-provider"
 import { answerQuestion, type Answer } from "@/lib/answers"
 
-const SUGGESTIONS = [
-  "What do you do now?",
-  "Which projects have you built?",
-  "Which certifications are valid?",
-  "Where have you used Terraform?",
-]
-
 export default function AskPanel() {
+  const site = useSite()
+  const t = site.t.ask
   const [entries, setEntries] = useState<{ question: string; answer: Answer }[]>([])
   const [isOpen, setIsOpen] = useState(false)
   const [isHeroVisible, setIsHeroVisible] = useState(true)
@@ -35,7 +31,7 @@ export default function AskPanel() {
   }, [])
 
   const ask = (question: string) =>
-    setEntries((previous) => [...previous, { question, answer: answerQuestion(question) }])
+    setEntries((previous) => [...previous, { question, answer: answerQuestion(question, site) }])
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -50,26 +46,26 @@ export default function AskPanel() {
     <Dialog.Root open={isOpen} onOpenChange={setIsOpen} modal={false}>
       <Dialog.Trigger
         // On phones it would cover the career route in the hero
-        className={`${isHeroVisible ? "max-sm:invisible" : ""} fixed bottom-4 right-4 z-40 inline-flex h-12 cursor-pointer items-center rounded-[4px] border-2 border-paper! bg-ink px-5 font-display text-base font-bold text-paper transition-colors duration-150 hover:bg-route hover:text-on-route data-[state=open]:invisible sm:bottom-6 sm:right-6 print:hidden`}
+        className={`${isHeroVisible ? "max-sm:invisible" : ""} fixed bottom-4 end-4 z-40 inline-flex h-12 cursor-pointer items-center rounded-[4px] border-2 border-paper! bg-ink px-5 font-display text-base font-bold text-paper transition-colors duration-150 hover:bg-route hover:text-on-route data-[state=open]:invisible sm:bottom-6 sm:end-6 print:hidden`}
       >
-        Ask about my work
+        {t.title}
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Content
           onInteractOutside={(event) => event.preventDefault()}
-          className="fixed bottom-4 right-4 z-50 flex h-[34rem] max-h-[calc(100dvh-6rem)] w-[calc(100%-2rem)] max-w-[26rem] flex-col overflow-hidden rounded-[10px] bg-paper text-ink shadow-[0_24px_64px_rgb(11_22_38/0.35)] sm:bottom-6 sm:right-6"
+          className="fixed bottom-4 end-4 z-50 flex h-[34rem] max-h-[calc(100dvh-6rem)] w-[calc(100%-2rem)] max-w-[26rem] flex-col overflow-hidden rounded-[10px] bg-paper text-ink shadow-[0_24px_64px_rgb(11_22_38/0.35)] sm:bottom-6 sm:end-6"
         >
-          <div className="flex items-start justify-between gap-4 bg-mist py-3 pl-5 pr-3">
+          <div className="flex items-start justify-between gap-4 bg-mist py-3 ps-5 pe-3">
             <div className="pt-2">
               <Dialog.Title className="font-display text-lg font-bold leading-snug">
-                Ask about my work
+                {t.title}
               </Dialog.Title>
               <Dialog.Description className="mt-1 text-base leading-snug text-ink-2">
-                Answers are looked up on this site, not written by AI.
+                {t.note}
               </Dialog.Description>
             </div>
             <Dialog.Close
-              aria-label="Close"
+              aria-label={site.t.close}
               className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[4px] transition-colors duration-150 hover:bg-paper"
             >
               <X aria-hidden="true" className="size-6" />
@@ -79,13 +75,13 @@ export default function AskPanel() {
           <div
             ref={logRef}
             role="log"
-            aria-label="Questions and answers"
+            aria-label={t.log}
             tabIndex={0}
             className="relative flex-1 overflow-y-auto px-5 py-4 -outline-offset-4!"
           >
             {entries.length === 0 && (
               <ul>
-                {SUGGESTIONS.map((question) => (
+                {t.suggestions.map((question) => (
                   <li key={question}>
                     <button
                       type="button"
@@ -93,7 +89,7 @@ export default function AskPanel() {
                         ask(question)
                         logRef.current?.focus()
                       }}
-                      className="min-h-11 cursor-pointer text-left text-[1.0625rem] text-route underline decoration-1 underline-offset-[6px] hover:decoration-[3px]"
+                      className="min-h-11 cursor-pointer text-start text-[1.0625rem] text-route underline decoration-1 underline-offset-[6px] hover:decoration-[3px]"
                     >
                       {question}
                     </button>
@@ -112,7 +108,7 @@ export default function AskPanel() {
                   {answer.text}
                 </p>
                 {answer.items && (
-                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[1.0625rem] leading-normal marker:text-line">
+                  <ul className="mt-2 list-disc space-y-1.5 ps-5 text-[1.0625rem] leading-normal marker:text-line">
                     {answer.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -133,12 +129,13 @@ export default function AskPanel() {
 
           <form onSubmit={handleSubmit} className="bg-mist px-5 pb-5 pt-3">
             <label htmlFor="ask-question" className="mb-2 block font-display text-base">
-              Your question
+              {t.label}
             </label>
             <div className="flex gap-2">
               <input
                 id="ask-question"
                 name="question"
+                dir="auto"
                 autoComplete="off"
                 maxLength={200}
                 required
@@ -148,7 +145,7 @@ export default function AskPanel() {
                 type="submit"
                 className="h-12 cursor-pointer rounded-[4px] bg-route px-5 font-display text-base font-bold text-on-route transition-colors duration-150 hover:bg-ink hover:text-paper"
               >
-                Ask
+                {t.submit}
               </button>
             </div>
           </form>

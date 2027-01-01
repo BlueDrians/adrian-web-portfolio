@@ -9,8 +9,8 @@ export const metadata: Metadata = { robots: { index: false } }
 export default function HeroTrial() {
   return (
     <main className="relative">
-      <HeroSection background={<HeroTerrain />} />
-      <ProjectsSection />
+      <HeroSection lang="en" background={<HeroTerrain />} />
+      <ProjectsSection lang="en" />
     </main>
   )
 }

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react"
 import { sendContactMessage, type ContactState } from "@/app/actions/contact"
+import { useSite } from "@/components/site-provider"
 import { PERSONAL_INFO } from "@/lib/data"
 
 const INITIAL: ContactState = {
@@ -32,12 +33,14 @@ async function submit(_previous: ContactState, formData: FormData): Promise<Cont
 export function ContactForm() {
   const [state, action, isPending] = useActionState(submit, INITIAL)
   const { status, values } = state
+  const t = useSite().t.contact
+  const [beforeEmail, afterEmail] = t.failed.split("{email}")
 
   return (
     <form action={action} className="grid gap-6 sm:grid-cols-2">
       <div>
         <label htmlFor="contact-name" className={LABEL}>
-          Name
+          {t.name}
         </label>
         <input
           id="contact-name"
@@ -51,26 +54,28 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="contact-email" className={LABEL}>
-          Email
+          {t.email}
         </label>
         <input
           id="contact-email"
           name="email"
           type="email"
+          dir="ltr"
           autoComplete="email"
           defaultValue={values.email}
           maxLength={254}
           required
-          className={`${INPUT} h-12`}
+          className={`${INPUT} h-12 rtl:text-right`}
         />
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="contact-message" className={LABEL}>
-          Message
+          {t.message}
         </label>
         <textarea
           id="contact-message"
           name="message"
+          dir="auto"
           rows={6}
           defaultValue={values.message}
           maxLength={5000}
@@ -80,7 +85,7 @@ export function ContactForm() {
       </div>
 
       <div hidden>
-        <label htmlFor="contact-website">Leave this empty</label>
+        <label htmlFor="contact-website">{t.trap}</label>
         <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
@@ -90,29 +95,25 @@ export function ContactForm() {
           disabled={isPending}
           className="inline-flex h-12 cursor-pointer items-center rounded-[4px] bg-route px-6 font-display text-base font-bold text-on-route transition-colors duration-150 hover:bg-ink hover:text-paper disabled:cursor-wait disabled:bg-ink-2 disabled:text-paper"
         >
-          {isPending ? "Sending…" : "Send message"}
+          {isPending ? t.sending : t.send}
         </button>
         <div role="status" className="mt-4 max-w-[34rem] text-[1.0625rem] leading-relaxed empty:hidden">
           {!isPending && status === "sent" && (
-            <p>Message sent. I&apos;ll reply to the email address you gave.</p>
+            <p>{t.sent}</p>
           )}
           {!isPending && status === "invalid" && (
-            <p>
-              Not sent. Check that your name and message are filled in and that
-              your email address is complete.
-            </p>
+            <p>{t.invalid}</p>
           )}
           {!isPending && status === "failed" && (
             <p>
-              Not sent. Your message is still in the form. Try again, or write
-              to{" "}
+              {beforeEmail}
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 className="text-route underline underline-offset-4"
               >
                 {PERSONAL_INFO.email}
               </a>
-              .
+              {afterEmail}
             </p>
           )}
         </div>

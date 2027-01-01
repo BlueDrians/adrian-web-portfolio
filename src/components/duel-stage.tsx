@@ -1,12 +1,15 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useSite } from "@/components/site-provider"
 
 /** The robot fight behind the page. Scrolling down plays it, scrolling up
     turns back time. Elements with data-duel say which moment belongs to them. */
 export function DuelStage({ children }: { children: React.ReactNode }) {
+  const { t } = useSite()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const readingRef = useRef<{ section: Element; top: number } | null>(null)
   const [ready, setReady] = useState(false)
   const [watching, setWatching] = useState(false)
 
@@ -94,6 +97,12 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
         if (removed) return created?.dispose()
         duel = created
         handleResize()
+        const section = [...content.querySelectorAll("section[id]")].findLast(
+          (element) => element.getBoundingClientRect().top < innerHeight / 2,
+        )
+        readingRef.current = section
+          ? { section, top: section.getBoundingClientRect().top }
+          : null
         setReady(true)
       })
       .catch(() => {
@@ -120,6 +129,15 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
+  // The gaps push the page down when they appear. Someone who is already reading
+  // a section, for example after opening a link to it, stays there.
+  useLayoutEffect(() => {
+    const reading = readingRef.current
+    if (!ready || !reading) return
+    const moved = reading.section.getBoundingClientRect().top - reading.top
+    scrollBy({ top: moved, behavior: "instant" })
+  }, [ready])
+
   return (
     <div className="duel" data-ready={ready} data-watching={watching}>
       <canvas ref={canvasRef} aria-hidden="true" className="duel-canvas" />
@@ -130,9 +148,9 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setWatching(!watching)}
-          className="fixed bottom-20 right-4 z-40 sm:bottom-6 sm:left-6 sm:right-auto sm:h-12 inline-flex h-11 items-center rounded-[4px] bg-paper px-4 font-display text-sm text-ink transition-colors duration-150 hover:bg-ink hover:text-paper"
+          className="fixed bottom-20 end-4 z-40 sm:bottom-6 sm:start-6 sm:end-auto sm:h-12 inline-flex h-11 items-center rounded-[4px] bg-paper px-4 font-display text-sm text-ink transition-colors duration-150 hover:bg-ink hover:text-paper"
         >
-          {watching ? "Show the page" : "Watch the fight"}
+          {watching ? t.duel.back : t.duel.watch}
         </button>
       )}
     </div>

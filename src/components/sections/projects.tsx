@@ -1,18 +1,22 @@
 import { ArchitectureRoute } from "@/components/architecture-route"
 import { ProjectDialog } from "@/components/project-dialog"
-import { PERSONAL_INFO, PROJECTS } from "@/lib/data"
+import { PERSONAL_INFO } from "@/lib/data"
+import { getSite } from "@/lib/i18n"
+import { fill } from "@/lib/i18n/format"
+import type { Lang } from "@/lib/i18n/langs"
 
 const CONTAINER = "mx-auto max-w-[1200px] px-[clamp(1.25rem,5vw,4rem)] xl:px-0"
 
-export default function ProjectsSection() {
-  const [lead, ...others] = PROJECTS
+export default function ProjectsSection({ lang }: { lang: Lang }) {
+  const { t, projects } = getSite(lang)
+  const [lead, ...others] = projects
 
   return (
     <section id="projects" className="bg-paper text-ink">
       <div className="bg-mist pb-16 pt-24 lg:py-26">
         <div className={CONTAINER}>
           <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.01em]">
-            Projects
+            {t.nav.projects}
           </h2>
 
           <article className="mt-10 lg:mt-16">
@@ -27,14 +31,14 @@ export default function ProjectsSection() {
                 <ProjectDialog project={lead}>
                   <button
                     type="button"
-                    aria-label={`View details of ${lead.title}`}
+                    aria-label={fill(t.projects.detailsOf, { title: lead.title })}
                     className="mt-4 inline-flex h-12 cursor-pointer items-center font-display text-base text-route underline decoration-1 underline-offset-[6px] transition-[text-decoration-thickness] duration-150 hover:decoration-[3px]"
                   >
-                    View details
+                    {t.projects.details}
                   </button>
                 </ProjectDialog>
               </div>
-              <ul className="list-disc space-y-3 pl-5 text-[1.0625rem] leading-normal marker:text-line lg:pt-2">
+              <ul className="list-disc space-y-3 ps-5 text-[1.0625rem] leading-normal marker:text-line lg:pt-2">
                 {lead.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}
@@ -62,7 +66,7 @@ export default function ProjectsSection() {
                   <ProjectDialog project={project}>
                     <button
                       type="button"
-                      className="cursor-pointer text-left underline decoration-line decoration-1 underline-offset-[6px] transition-[text-decoration-color,text-decoration-thickness] duration-150 after:absolute after:inset-0 group-hover:decoration-route group-hover:decoration-[3px]"
+                      className="cursor-pointer text-start underline decoration-line decoration-1 underline-offset-[6px] transition-[text-decoration-color,text-decoration-thickness] duration-150 after:absolute after:inset-0 group-hover:decoration-route group-hover:decoration-[3px]"
                     >
                       {project.title}
                     </button>
@@ -72,7 +76,7 @@ export default function ProjectsSection() {
                   {project.description}
                 </p>
                 <p className="mt-3 max-w-[38rem] text-base leading-normal text-ink-2">
-                  {project.techStack.join(", ")}
+                  {project.techStack.join(t.comma)}
                 </p>
               </div>
               {project.architecture && (
@@ -92,7 +96,7 @@ export default function ProjectsSection() {
           rel="noopener noreferrer"
           className="mt-8 inline-flex h-12 items-center font-display text-base text-route underline decoration-1 underline-offset-[6px] transition-[text-decoration-thickness] duration-150 hover:decoration-[3px]"
         >
-          See my GitHub profile
+          {t.githubProfile}
         </a>
       </div>
     </section>

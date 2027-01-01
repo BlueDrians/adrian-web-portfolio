@@ -1,9 +1,11 @@
-import { CERTIFICATIONS } from "@/lib/data"
-import { formatMonth } from "@/lib/utils"
+import { getSite } from "@/lib/i18n"
+import { fill, formatMonth } from "@/lib/i18n/format"
+import type { Lang } from "@/lib/i18n/langs"
 
-export default function CertificationsSection() {
+export default function CertificationsSection({ lang }: { lang: Lang }) {
+  const { t, certifications } = getSite(lang)
   const today = new Date().toISOString().slice(0, 10)
-  const newestExpiryFirst = [...CERTIFICATIONS].sort((a, b) =>
+  const newestExpiryFirst = [...certifications].sort((a, b) =>
     (b.expiryDate ?? "").localeCompare(a.expiryDate ?? "")
   )
 
@@ -12,11 +14,10 @@ export default function CertificationsSection() {
       <div className="mx-auto grid max-w-[1200px] gap-x-16 gap-y-8 px-[clamp(1.25rem,5vw,4rem)] lg:grid-cols-[4fr_8fr] xl:px-0">
         <div>
           <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.01em]">
-            Certifications
+            {t.nav.certifications}
           </h2>
           <p className="mt-4 max-w-[22rem] text-[1.0625rem] leading-relaxed">
-            All issued by Google Cloud. Each one links to its public record on
-            Credly.
+            {t.certifications.intro}
           </p>
         </div>
 
@@ -34,8 +35,9 @@ export default function CertificationsSection() {
                 </span>
                 {cert.expiryDate && (
                   <span className="mt-1.5 shrink-0 text-base text-ink-2 sm:mt-0">
-                    {cert.expiryDate < today ? "Expired" : "Valid to"}{" "}
-                    {formatMonth(cert.expiryDate)}
+                    {fill(cert.expiryDate < today ? t.certifications.expired : t.certifications.valid, {
+                      month: formatMonth(cert.expiryDate, t),
+                    })}
                   </span>
                 )}
               </a>

@@ -51,6 +51,10 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Languages
+
+English is at `/`, Indonesian at `/id` and Arabic, which runs right to left, at `/ar`. The texts are in `src/lib/i18n/en.ts`, `id.ts` and `ar.ts`. English project and job texts live in `src/lib/data.ts`; after a change there, update the same entry in `id.ts` and `ar.ts`. Styles use `start` and `end` instead of `left` and `right`, so Arabic mirrors by itself.
+
 ## Robot duel
 
 The home page plays a robot fight behind its content. `src/components/duel-stage.tsx` turns the scroll position into a moment of the fight, `src/lib/duel/story.ts` says what happens when, and `robot.ts`, `effects.ts` and `scene.ts` draw it with Three.js. The `data-duel` gaps in `src/app/page.tsx` tie moments to places on the page.

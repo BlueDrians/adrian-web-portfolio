@@ -1,19 +1,20 @@
 import { ChevronDown } from "lucide-react"
-import { EXPERIENCES } from "@/lib/data"
-import { cn, formatPeriod } from "@/lib/utils"
+import type { Site } from "@/lib/i18n"
+import { formatPeriod } from "@/lib/i18n/format"
+import { cn } from "@/lib/utils"
 
-export function ExperienceRoute() {
+export function ExperienceRoute({ site: { t, jobs } }: { site: Site }) {
   return (
-    <ol aria-label="Jobs, newest first">
-      {EXPERIENCES.map((job, i) => {
-        const isLast = i === EXPERIENCES.length - 1
+    <ol aria-label={t.experience.list}>
+      {jobs.map((job, i) => {
+        const isLast = i === jobs.length - 1
         const isCurrent = job.endDate === "Present"
         return (
-          <li key={job.id} className={cn("relative pl-9 lg:ml-56 lg:pl-12", !isLast && "pb-10 lg:pb-12")}>
+          <li key={job.id} className={cn("relative ps-9 lg:ms-56 lg:ps-12", !isLast && "pb-10 lg:pb-12")}>
             {!isLast && (
               <span
                 aria-hidden="true"
-                className="absolute -bottom-2.5 left-[5.5px] top-4 w-[3px] bg-line/40"
+                className="absolute -bottom-2.5 start-[5.5px] top-4 w-[3px] bg-line/40"
               >
                 <span className="experience-route-line block h-full origin-top bg-route" />
               </span>
@@ -21,7 +22,7 @@ export function ExperienceRoute() {
             <span
               aria-hidden="true"
               className={cn(
-                "absolute left-0 top-2.5 size-3.5 rounded-full border-[3px] border-route!",
+                "absolute start-0 top-2.5 size-3.5 rounded-full border-[3px] border-route!",
                 isCurrent ? "bg-route" : "bg-paper"
               )}
             />
@@ -30,11 +31,11 @@ export function ExperienceRoute() {
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
                 <div>
                   <h3 className="text-balance font-display text-[1.375rem] font-bold leading-snug decoration-route decoration-[3px] underline-offset-[6px] [summary:hover_&]:underline">
-                    {job.role.replace(" | ", ", ")}
+                    {job.role.replace(" | ", t.comma)}
                   </h3>
                   <p className="mt-1 text-[1.0625rem] leading-normal">{job.company}</p>
-                  <p className="text-base leading-normal text-ink-2 lg:absolute lg:-left-56 lg:top-1 lg:w-48">
-                    {formatPeriod(job.startDate, job.endDate)}
+                  <p className="text-base leading-normal text-ink-2 lg:absolute lg:-start-56 lg:top-1 lg:w-48">
+                    {formatPeriod(job.startDate, job.endDate, t)}
                   </p>
                 </div>
                 <span className="-mt-1.5 flex size-11 shrink-0 items-center justify-center text-route">
@@ -47,7 +48,7 @@ export function ExperienceRoute() {
 
               <div className="max-w-[68ch] pt-5">
                 <p className="text-[1.0625rem] leading-relaxed">{job.description}</p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-[1.0625rem] leading-normal marker:text-line">
+                <ul className="mt-4 list-disc space-y-2 ps-5 text-[1.0625rem] leading-normal marker:text-line">
                   {job.achievements
                     .filter((achievement) => achievement !== job.description)
                     .map((achievement) => (
@@ -55,10 +56,10 @@ export function ExperienceRoute() {
                     ))}
                 </ul>
                 <p className="mt-5 text-base leading-normal text-ink-2">
-                  {job.technologies.join(", ")}
+                  {job.technologies.join(t.comma)}
                 </p>
                 <p className="mt-1 text-base leading-normal text-ink-2">
-                  {job.type}, {job.location}
+                  {[job.type, job.location].join(t.comma)}
                 </p>
               </div>
             </details>

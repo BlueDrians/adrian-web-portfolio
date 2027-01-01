@@ -5,9 +5,13 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
-import { NAV_ITEMS } from "@/lib/data";
+import { useSite } from "@/components/site-provider";
+import { LANGUAGES, pathOf } from "@/lib/i18n/langs";
+
+const SECTIONS = ["projects", "experience", "certifications", "about", "skills", "github", "contact"] as const;
 
 export default function Navigation() {
+  const { lang, t } = useSite();
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState("");
@@ -23,8 +27,6 @@ export default function Navigation() {
   }, []);
 
   React.useEffect(() => {
-    const observers = new Map();
-    
     const observerCallback: IntersectionObserverCallback = (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -40,21 +42,38 @@ export default function Navigation() {
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
 
-    NAV_ITEMS.forEach(({ href }) => {
-      if (href.startsWith("#")) {
-        const id = href.replace("#", "");
-        const element = document.getElementById(id);
-        if (element) {
-          observer.observe(element);
-          observers.set(id, element);
-        }
-      }
+    SECTIONS.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
     });
 
     return () => {
       observer.disconnect();
     };
   }, []);
+
+  // Plain links, because each language is a page of its own. They keep the
+  // visitor at the section they are reading.
+  const languages = (
+    <ul aria-label={t.languages} className="flex items-center">
+      {LANGUAGES.map((item) => (
+        <li key={item.lang}>
+          <a
+            href={item.path + (isScrolled && activeSection ? `#${activeSection}` : "")}
+            lang={item.lang}
+            hrefLang={item.lang}
+            aria-label={item.name}
+            aria-current={item.lang === lang ? "true" : undefined}
+            className={`flex h-11 min-w-10 items-center justify-center px-1.5 font-display text-sm text-ink decoration-[3px] underline-offset-[6px] ${
+              item.lang === lang ? "font-bold underline decoration-route" : "hover:underline hover:decoration-1"
+            }`}
+          >
+            {item.short}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <header
@@ -67,25 +86,25 @@ export default function Navigation() {
       <div className="mx-auto max-w-[1200px] px-[clamp(1.25rem,5vw,4rem)] xl:px-0">
         <div className="flex items-center justify-between h-16">
           {/* Logo/Name */}
-          <Link href="/" className="flex h-11 items-center font-display text-lg font-bold text-ink">
-            Adrian
+          <Link href={pathOf(lang)} className="flex h-11 items-center font-display text-lg font-bold text-ink">
+            {t.person.firstName}
           </Link>
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "");
+            {SECTIONS.map((id) => {
+              const isActive = activeSection === id;
               return (
                 <a
-                  key={item.label}
-                  href={item.href}
+                  key={id}
+                  href={`#${id}`}
                   className={`relative px-2.5 py-3 font-display text-sm transition-colors ${
                     isActive
                       ? "text-ink"
                       : "text-ink hover:underline hover:underline-offset-4"
                   }`}
                 >
-                  {item.label}
+                  {t.nav[id]}
                   {isActive && (
                     <motion.div
                       layoutId="activeSection"
@@ -101,16 +120,18 @@ export default function Navigation() {
 
           {/* Actions */}
           <div className="hidden lg:flex items-center gap-2">
+            {languages}
             <ThemeToggle />
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-2 lg:hidden">
+            {languages}
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="-mr-2.5 flex h-11 w-11 items-center justify-center text-ink"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              className="-me-2.5 flex h-11 w-11 items-center justify-center text-ink"
+              aria-label={mobileMenuOpen ? t.closeMenu : t.openMenu}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
@@ -134,14 +155,14 @@ export default function Navigation() {
             className="overflow-hidden border-t border-line/40 bg-paper lg:hidden"
           >
             <div className="px-[clamp(1.25rem,5vw,4rem)] pb-6 pt-2">
-              {NAV_ITEMS.map((item) => (
+              {SECTIONS.map((id) => (
                 <a
-                  key={item.label}
-                  href={item.href}
+                  key={id}
+                  href={`#${id}`}
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-3 font-display text-base text-ink"
                 >
-                  {item.label}
+                  {t.nav[id]}
                 </a>
               ))}
             </div>
