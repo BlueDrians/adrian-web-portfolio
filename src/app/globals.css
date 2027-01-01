@@ -348,7 +348,12 @@ html.dark .hero-photo {
   opacity: 0.4;
 }
 
-/* Trial at /duel: the robot fight fills the screen behind a see-through page */
+/* The robot fight fills the screen behind a see-through page. It always plays
+   at dusk, so there is no theme to choose. */
+html:has(.duel) .theme-toggle {
+  display: none;
+}
+
 .duel {
   isolation: isolate;
 }
@@ -366,6 +371,15 @@ html.dark .hero-photo {
 .duel-content {
   text-shadow: 0 0 2px rgb(8 15 28 / 0.9), 0 1px 14px rgb(8 15 28 / 0.85);
   transition: opacity 200ms ease-out;
+}
+
+.duel-content :is(.bg-route, .bg-ink) {
+  text-shadow: none;
+}
+
+/* Orange links disappear in front of the explosion */
+.duel-content #contact a {
+  color: var(--ink);
 }
 
 .duel-content :is(section, section > div, footer) {

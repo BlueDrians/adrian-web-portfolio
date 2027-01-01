@@ -130,7 +130,7 @@ export function DuelStage({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setWatching(!watching)}
-          className="fixed bottom-5 left-20 z-40 inline-flex h-11 items-center rounded-[4px] bg-paper px-4 font-display text-sm text-ink transition-colors duration-150 hover:bg-ink hover:text-paper"
+          className="fixed bottom-20 right-4 z-40 sm:bottom-6 sm:left-6 sm:right-auto sm:h-12 inline-flex h-11 items-center rounded-[4px] bg-paper px-4 font-display text-sm text-ink transition-colors duration-150 hover:bg-ink hover:text-paper"
         >
           {watching ? "Show the page" : "Watch the fight"}
         </button>

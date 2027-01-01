@@ -20,7 +20,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="relative inline-flex h-11 w-11 items-center justify-center rounded-[4px] bg-transparent hover:bg-line/20 transition-colors"
+      className="theme-toggle relative inline-flex h-11 w-11 items-center justify-center rounded-[4px] bg-transparent hover:bg-line/20 transition-colors"
       aria-label="Toggle theme"
     >
       <motion.div

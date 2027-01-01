@@ -1,14 +1,9 @@
 import { CareerRoute } from "@/components/career-route"
-import { HeroMountains } from "@/components/hero-mountains"
 import { PERSONAL_INFO } from "@/lib/data"
 
 const RESUME_URL = "/resume/Adrian%20Maulana%20Yusup%20-%20Resume.pdf"
 
-export default function HeroSection({
-  background = <HeroMountains />,
-}: {
-  background?: React.ReactNode
-}) {
+export default function HeroSection({ background }: { background: React.ReactNode }) {
   return (
     <div className="hero-track">
       <section className="hero isolate overflow-hidden bg-paper text-ink">

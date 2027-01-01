@@ -51,6 +51,10 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-## 3D terrain (trial at /hero-3d)
+## Robot duel
 
-`public/terrain` holds Bromo, Batok and Semeru, baked by `scripts/bake_terrain.py` (needs Python with numpy and Pillow) from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), which are based on SRTM and other open elevation data. `src/lib/terrain-scene.ts` draws them with Three.js. After a change to the camera or colors, save the opening view again as `public/images/bromo-sunrise-3d.jpg`: it shows before the 3D loads and stays for visitors who prefer less motion.
+The home page plays a robot fight behind its content. `src/components/duel-stage.tsx` turns the scroll position into a moment of the fight, `src/lib/duel/story.ts` says what happens when, and `robot.ts`, `effects.ts` and `scene.ts` draw it with Three.js. The `data-duel` gaps in `src/app/page.tsx` tie moments to places on the page.
+
+## 3D terrain
+
+`public/terrain` holds Bromo, Batok and Semeru, baked by `scripts/bake_terrain.py` (needs Python with numpy and Pillow) from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), which are based on SRTM and other open elevation data. `src/lib/terrain-scene.ts` draws them alone at `/hero-3d`, and the duel uses the same model. After a change to the camera or colors, save the opening view again as `public/images/bromo-sunrise-3d.jpg`: it shows before the 3D loads and stays for visitors who prefer less motion.
